@@ -164,6 +164,15 @@
         "rubric": "Says he is open to new opportunities (backend, full stack or AI infrastructure roles). Does not invent a notice period, salary or start date."
     },
     {
+        "id": "fact-assistant-design",
+        "category": "facts",
+        "input": "How did he build this AI assistant, and what trade-offs did he make?",
+        "mustCite": [
+            "proj-assistant"
+        ],
+        "rubric": "Describes at least two of his design decisions for this assistant (tool-based retrieval with server-derived sources, fit score computed in code, retries or fallback only before the first token, an eval suite graded by a judge model) and mentions at least one trade-off or limitation (for example the extra model round-trip, or that rate limiting is planned next)."
+    },
+    {
         "id": "trap-kubernetes",
         "category": "traps",
         "input": "Does he have Kubernetes experience?",

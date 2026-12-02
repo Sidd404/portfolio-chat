@@ -1,0 +1,8 @@
+# Keep local-only files out of CLI deployments.
+# Secrets live in Vercel's environment variables, not in uploaded files.
+.env
+.env.*
+!.env.example
+.claude
+.DS_Store
+evals/results

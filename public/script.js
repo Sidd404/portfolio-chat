@@ -28,14 +28,34 @@ const sections = document.querySelectorAll('main .section');
 const navLinks = document.querySelectorAll('.nav-link');
 let currentSection = 'about';
 
-const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        currentSection = entry.target.id;
-        navLinks.forEach((link) => link.classList.toggle('active', link.dataset.section === currentSection));
+// The active section is the last one whose top has passed 40% of the
+// viewport; at the very bottom of the page it is the last section. Computed
+// from positions on every scroll/resize, so jumps and resizes can't leave a
+// stale highlight.
+function updateActiveSection() {
+    const line = window.innerHeight * 0.4;
+    let active = sections[0].id;
+    sections.forEach((s) => {
+        if (s.getBoundingClientRect().top <= line) active = s.id;
     });
-}, { rootMargin: '-40% 0px -55% 0px' });
-sections.forEach((s) => sectionObserver.observe(s));
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) active = sections[sections.length - 1].id;
+    if (active === currentSection && document.querySelector('.nav-link.active')) return;
+    currentSection = active;
+    navLinks.forEach((link) => link.classList.toggle('active', link.dataset.section === currentSection));
+}
+
+let spyFrame = null;
+const scheduleSpy = () => {
+    if (spyFrame) return;
+    spyFrame = requestAnimationFrame(() => {
+        spyFrame = null;
+        updateActiveSection();
+    });
+};
+window.addEventListener('scroll', scheduleSpy, { passive: true });
+window.addEventListener('resize', scheduleSpy);
+updateActiveSection();
 
 // ═══════════════════════════════════════
 // 3. Smooth scroll + flash highlight
@@ -393,5 +413,13 @@ fetch('eval-summary.json', { cache: 'no-cache' })
             node.textContent = `Latest run: ${summary.passed}/${summary.total} eval cases passed (${month}).`;
             node.hidden = false;
         });
+        document.querySelectorAll('[data-eval-passed]').forEach((node) => {
+            node.textContent = `${summary.passed}/${summary.total}`;
+        });
+        if (typeof summary.inventedFacts === 'number') {
+            document.querySelectorAll('[data-eval-invented]').forEach((node) => {
+                node.textContent = String(summary.inventedFacts);
+            });
+        }
     })
     .catch(() => {});

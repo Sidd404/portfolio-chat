@@ -211,22 +211,46 @@
             <section id="projects" class="section" aria-labelledby="projects-title">
                 <h2 class="section-title" id="projects-title">Projects</h2>
 
-                <article class="project reveal" id="proj-assistant">
+                <article class="project project--featured reveal" id="proj-assistant">
                     <div class="project-head">
                         <h3>AI Portfolio Assistant</h3>
                         <span class="badge"><span class="live-dot" aria-hidden="true"></span>Live on this page</span>
                     </div>
-                    <p>A recruiter-facing assistant that answers questions about my work and checks job descriptions against my profile. Built on Gemini and Vercel serverless functions.</p>
-                    <ul class="exp-bullets">
-                        <li><strong>Cited answers.</strong> The model fetches profile sections through function calling, and the server attaches the sections it actually used as sources that scroll the page to the evidence.</li>
-                        <li><strong>JD match analyzer.</strong> Paste a job description to see every requirement mapped to evidence. Server-side checks drop uncited claims, and the fit score is computed in code, not by the model.</li>
-                        <li><strong>Production basics.</strong> Streaming over server-sent events, Zod validation, prompt-injection guardrails, an origin allowlist, retries with backoff and jitter, a fallback model and structured logs.</li>
-                        <li><strong>Evaluated.</strong> Graded by an automated eval suite with a judge model. <span class="eval-score" data-eval hidden></span></li>
+                    <p class="project-lead">
+                        A recruiter-facing assistant that answers questions about my work with verifiable sources and maps any
+                        job description to evidence from my experience. A chatbot that guesses is worse than none, so I built
+                        it like a production service: grounded answers, scores computed in code, safe streaming, and an eval
+                        suite that grades it before every release.
+                    </p>
+
+                    <dl class="stats">
+                        <div><dt>Eval cases passed</dt><dd data-eval-passed>32/32</dd></div>
+                        <div><dt>Invented facts</dt><dd data-eval-invented>0</dd></div>
+                        <div><dt>Median first token</dt><dd>1.2s</dd></div>
+                        <div><dt>Unit tests</dt><dd>18</dd></div>
+                    </dl>
+
+                    <ol class="flow" aria-label="How a question is answered">
+                        <li><span class="flow-step">Validate</span><span class="flow-note">Zod, origin allowlist</span></li>
+                        <li><span class="flow-step">Retrieve</span><span class="flow-note">Gemini tool calls</span></li>
+                        <li><span class="flow-step">Verify</span><span class="flow-note">server-side citations</span></li>
+                        <li><span class="flow-step">Stream</span><span class="flow-note">SSE, retry + fallback</span></li>
+                    </ol>
+
+                    <h4 class="project-sub">Key decisions</h4>
+                    <ul class="exp-bullets decisions">
+                        <li><strong>Retrieval through tools, not prompt stuffing.</strong> The model sees only an index of my profile and must fetch sections through function calls. Sources come from what it actually fetched, so it can't cite something it never read. <span class="tradeoff">Trade-off: one extra model round-trip per answer.</span></li>
+                        <li><strong>The model classifies; code decides.</strong> In JD matching, Gemini labels each requirement as a match, partial or gap. The server rejects any claim without a real cited section and computes the fit score itself, so the number is reproducible and explainable.</li>
+                        <li><strong>Retries that never duplicate text.</strong> Transient failures retry with exponential backoff and jitter, then fall back to a second model, but only before the first token streams. Each request is bounded by a 15s timeout and a 40s overall deadline.</li>
+                        <li><strong>Evaluated like a product, not a demo.</strong> 32 cases cover facts, made-up-skill traps, prompt injection, page actions and JD analysis, graded by deterministic checks plus a separate judge model. The suite caught two real bugs before launch: timeouts that never retried, and page navigation that answered without sources.</li>
                     </ul>
-                    <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>Gemini</li><li>Function calling</li><li>SSE</li><li>Zod</li><li>Vercel</li></ul>
+                    <p class="next"><strong>Next:</strong> per-visitor rate limiting using my token-bucket limiter, and running the eval suite in CI on every push.</p>
+
+                    <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>Gemini</li><li>Function calling</li><li>SSE</li><li>Zod</li><li>Vercel</li><li>LLM evals</li></ul>
                     <div class="project-links">
                         <button type="button" class="btn" data-open-chat>Ask a question</button>
                         <button type="button" class="btn btn-ghost" data-open-jd>Match a job description</button>
+                        <a href="https://github.com/Sidd404/portfolio-chat" target="_blank" rel="noopener noreferrer" class="text-link">Source code <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
