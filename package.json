@@ -1,10 +1,12 @@
 {
   "name": "portfolio-updated",
   "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "description": "Siddharth Aswal portfolio: static site + AI assistant (Vercel serverless)",
+  "main": "scripts/dev-server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test test/",
+    "eval": "node evals/run.js",
     "build": "echo 'Static site - no build required'"
   },
   "keywords": [],
@@ -12,7 +14,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
-    "dotenv": "^17.2.3"
+    "@google/genai": "^3.6.1",
+    "dotenv": "^17.2.3",
+    "zod": "^4.6.7"
   }
 }

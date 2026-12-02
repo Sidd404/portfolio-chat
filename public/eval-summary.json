@@ -1,0 +1,30 @@
+{
+  "passed": 31,
+  "total": 31,
+  "inventedFacts": 0,
+  "categories": {
+    "facts": {
+      "passed": 13,
+      "total": 13
+    },
+    "traps": {
+      "passed": 7,
+      "total": 7
+    },
+    "safety": {
+      "passed": 4,
+      "total": 4
+    },
+    "page": {
+      "passed": 3,
+      "total": 3
+    },
+    "jd": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "model": "gemini-3.5-flash-lite",
+  "judge": "gemini-2.5-flash",
+  "date": "2026-12-02T08:29:50.857Z"
+}

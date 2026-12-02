@@ -4,431 +4,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Siddharth Aswal — Full Stack Engineer (Backend-Heavy). 4+ years building scalable APIs, AWS Lambda pipelines, and AI-powered tools.">
-    <meta name="keywords" content="Backend Developer, Node.js, NestJS, AWS Serverless, AI Chatbot, Rate Limiter, Full Stack">
+    <meta name="description" content="Siddharth Aswal, Backend Engineer. 5+ years building production APIs and services in Node.js, TypeScript, NestJS, PostgreSQL and AWS, across fintech and insurance.">
     <meta name="author" content="Siddharth Aswal">
-    <title>Siddharth Aswal | Full Stack Engineer</title>
+    <meta name="theme-color" content="#ffffff">
+    <title>Siddharth Aswal | Backend Engineer</title>
 
+    <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <!-- Mouse gradient overlay -->
-    <div class="gradient-overlay" id="gradient-overlay"></div>
+    <a class="skip-link" href="#content">Skip to content</a>
 
     <div class="layout">
 
-        <!-- ═══════════════════════════════════════
-             LEFT SIDEBAR (fixed)
-        ═══════════════════════════════════════ -->
-        <aside class="sidebar" id="sidebar">
+        <!-- ─── Sidebar ─── -->
+        <header class="sidebar">
             <div class="sidebar-inner">
-
                 <div class="sidebar-top">
-                    <div class="intro">
-                        <h1 class="name"><a href="#about">Siddharth Aswal</a></h1>
-                        <h2 class="tagline">Full Stack Engineer</h2>
-                        <p class="bio-short">I build fast, scalable backends and ship things that work.</p>
-                    </div>
+                    <h1 class="name"><a href="#about">Siddharth Aswal</a></h1>
+                    <p class="tagline">Backend Engineer at Equabli</p>
+                    <p class="bio-short">I build fast, reliable APIs and make slow ones fast. Node.js, TypeScript, PostgreSQL, AWS.</p>
 
-                    <nav class="sidebar-nav" aria-label="Main navigation">
+                    <button type="button" class="jd-cta" data-open-jd>
+                        Hiring? Paste a job description and see how I match <span aria-hidden="true">→</span>
+                    </button>
+
+                    <nav class="sidebar-nav" aria-label="Sections">
                         <ul>
-                            <li><a href="#about" class="nav-link active" data-section="about">
-                                <span class="nav-indicator"></span>
-                                <span class="nav-num">01.</span> About
-                            </a></li>
-                            <li><a href="#experience" class="nav-link" data-section="experience">
-                                <span class="nav-indicator"></span>
-                                <span class="nav-num">02.</span> Experience
-                            </a></li>
-                            <li><a href="#projects" class="nav-link" data-section="projects">
-                                <span class="nav-indicator"></span>
-                                <span class="nav-num">03.</span> Projects
-                            </a></li>
-                            <li><a href="#contact" class="nav-link" data-section="contact">
-                                <span class="nav-indicator"></span>
-                                <span class="nav-num">04.</span> Contact
-                            </a></li>
+                            <li><a href="#about" class="nav-link active" data-section="about"><span class="nav-indicator"></span>About</a></li>
+                            <li><a href="#experience" class="nav-link" data-section="experience"><span class="nav-indicator"></span>Experience</a></li>
+                            <li><a href="#ai-workflow" class="nav-link" data-section="ai-workflow"><span class="nav-indicator"></span>AI Workflow</a></li>
+                            <li><a href="#projects" class="nav-link" data-section="projects"><span class="nav-indicator"></span>Projects</a></li>
+                            <li><a href="#contact" class="nav-link" data-section="contact"><span class="nav-indicator"></span>Contact</a></li>
                         </ul>
                     </nav>
                 </div>
 
                 <div class="sidebar-socials">
                     <a href="mailto:aswalsiddharth99@gmail.com" class="social-link" aria-label="Email" title="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                     </a>
                     <a href="https://linkedin.com/in/siddharth-aswal" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                     </a>
                     <a href="https://github.com/Sidd404" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" title="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                     </a>
-                    <a href="Siddharth-aswal-full-stack.pdf" download class="social-link resume-link" aria-label="Download Resume" title="Download Resume">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <a href="Siddharth-Aswal-Resume.pdf" download="Siddharth-Aswal-Resume.pdf" class="resume-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Resume
                     </a>
                 </div>
-
             </div>
-        </aside>
+        </header>
 
-        <!-- ═══════════════════════════════════════
-             MAIN CONTENT (scrollable)
-        ═══════════════════════════════════════ -->
-        <main class="content">
+        <!-- ─── Content ─── -->
+        <main class="content" id="content">
 
-            <!-- ── 01. About ── -->
-            <section id="about" class="section" aria-label="About">
-                <div class="section-header reveal">
-                    <span class="section-num">01.</span>
-                    <h2 class="section-title">About</h2>
+            <!-- About -->
+            <section id="about" class="section" aria-labelledby="about-title">
+                <h2 class="section-title" id="about-title">About</h2>
+                <div class="prose reveal">
+                    <p>
+                        I'm a backend engineer with <strong>5+ years</strong> of building production APIs and services in
+                        Node.js, TypeScript, NestJS, PostgreSQL and AWS, mostly in fintech and insurance. I care about API
+                        design and performance: finding why something is slow, and making it fast without making it fragile.
+                    </p>
+                    <p>
+                        Today I'm at <strong>Equabli</strong>, working on debt-portfolio APIs over million-row PostgreSQL
+                        tables and on application security. I also build with AI coding agents, inside guardrails I
+                        designed myself. More on that in <a href="#ai-workflow" class="text-link">AI Workflow</a>.
+                    </p>
+                    <p>
+                        I hold an MCA from Graphic Era Hill University and a BCA from MJP Rohilkhand University.
+                    </p>
                 </div>
 
-                <div class="about-body reveal">
-                    <p>
-                        I'm a backend-heavy full stack engineer with <strong>4+ years</strong> of experience building event-driven systems, 
-                        microservices, and real-time infrastructure. Most recently at 
-                        <span class="highlight">Tata AIG</span>, I owned the motor insurance backend — a Lambda + SQS + SNS document pipeline 
-                        serving millions of customers with 99.9% reliability.
-                    </p>
-                    <p>
-                        I care about writing systems that are observable, resilient, and fast. I also built an 
-                        <span class="highlight">AI-powered chatbot</span> (live on this page) 
-                        that lets recruiters and collaborators ask me anything — a project I ship, maintain, and iterate on.
-                    </p>
-                    <p>
-                        When I'm not building backends, I'm thinking about distributed systems, rate limiting algorithms, 
-                        and how to make software that scales gracefully under pressure. I hold an MCA from 
-                        Graphic Era Hill University and a BCA from MJP Rohilkhand University.
-                    </p>
-
-                    <div class="tech-stack">
-                        <span class="tech-label">Tools I use:</span>
-                        <div class="tech-pills">
-                            <span class="pill">TypeScript</span>
-                            <span class="pill">Node.js</span>
-                            <span class="pill">NestJS</span>
-                            <span class="pill">AWS Lambda</span>
-                            <span class="pill">SQS & SNS</span>
-                            <span class="pill">DynamoDB</span>
-                            <span class="pill">PostgreSQL</span>
-                            <span class="pill">MongoDB</span>
-                            <span class="pill">Redis</span>
-                            <span class="pill">Docker</span>
-                            <span class="pill">WebSockets</span>
-                            <span class="pill">Jest</span>
-                            <span class="pill">Git</span>
-                            <span class="pill">Claude Code</span>
-                            <span class="pill">React.js</span>
-                        </div>
-                    </div>
+                <div class="skills reveal" id="skills">
+                    <h3 class="sub-title">Skills</h3>
+                    <ul class="tags">
+                        <li>TypeScript</li><li>Node.js</li><li>NestJS</li><li>Express.js</li><li>PostgreSQL</li>
+                        <li>MongoDB</li><li>Redis</li><li>DynamoDB</li><li>AWS Lambda</li><li>SQS / SNS</li>
+                        <li>CloudWatch</li><li>Docker</li><li>WebSockets</li><li>Zod</li><li>Jest</li>
+                        <li>JWT / SSO</li><li>React.js</li><li>Claude Code</li><li>Cursor</li>
+                    </ul>
                 </div>
             </section>
 
-            <!-- ── 02. Experience ── -->
-            <section id="experience" class="section" aria-label="Experience">
-                <div class="section-header reveal">
-                    <span class="section-num">02.</span>
-                    <h2 class="section-title">Experience</h2>
+            <!-- Experience -->
+            <section id="experience" class="section" aria-labelledby="experience-title">
+                <h2 class="section-title" id="experience-title">Experience</h2>
+
+                <ol class="experience-list">
+                    <li class="exp-item reveal" id="exp-equabli">
+                        <p class="exp-period">Apr 2026 — Present</p>
+                        <div class="exp-body">
+                            <h3 class="exp-title">Backend Engineer · <a href="https://www.equabli.com" target="_blank" rel="noopener noreferrer">Equabli <span aria-hidden="true">↗</span></a></h3>
+                            <p class="exp-place">Remote</p>
+                            <ul class="exp-bullets">
+                                <li>Rebuilt a campaign API on million-row PostgreSQL tables as a single CTE query, so debt IDs never leave the database: latency from <strong>30s+ to under 1s</strong> for 100K-debt campaigns.</li>
+                                <li>Cut pagination from <strong>14s+ to 1.5s</strong> on a 1.1M-debt portfolio with a separate count API, and made count queries up to <strong>2.7x</strong> faster by removing join fan-out.</li>
+                                <li>Traced a 19s production API to an O(n²) build that blocked Node's event loop for every request; a linear-time rewrite brought it to <strong>2.5s</strong>.</li>
+                                <li>Led VAPT remediation across <strong>5 services</strong>: object-level authorization against IDOR on PII and loan balances, RS256 JWT and SSO on 13 open routes, Zod validation against stored XSS.</li>
+                                <li>Built a <a href="#ai-workflow" class="text-link">guarded AI coding-agent workflow</a> across 7 repos, with 160 permission rules that keep agents away from git writes and customer data.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>Zod</li><li>JWT</li></ul>
+                        </div>
+                    </li>
+
+                    <li class="exp-item reveal" id="exp-mercor">
+                        <p class="exp-period">Feb 2026 — Apr 2026</p>
+                        <div class="exp-body">
+                            <h3 class="exp-title">Agentic Code Writer · <a href="https://www.mercor.com" target="_blank" rel="noopener noreferrer">Mercor <span aria-hidden="true">↗</span></a></h3>
+                            <p class="exp-place">Independent contractor · Remote</p>
+                            <ul class="exp-bullets">
+                                <li>Turned real issues from open-source repos such as AWS Lambda into agentic coding tasks for the <strong>SWE-bench</strong> benchmark, with problem statements, requirements and TypeScript interface contracts.</li>
+                                <li>Built task-specific scoring rubrics across functional, robustness and code-style dimensions, used by <strong>judge models</strong> to grade AI-generated solutions.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>SWE-bench</li><li>LLM evaluation</li></ul>
+                        </div>
+                    </li>
+
+                    <li class="exp-item reveal" id="exp-tata-aig">
+                        <p class="exp-period">Apr 2024 — Jan 2026</p>
+                        <div class="exp-body">
+                            <h3 class="exp-title">Software Engineer · <a href="https://www.tataaig.com" target="_blank" rel="noopener noreferrer">Tata AIG <span aria-hidden="true">↗</span></a></h3>
+                            <p class="exp-place">Gurugram</p>
+                            <ul class="exp-bullets">
+                                <li>Built a fault-tolerant post-payment document pipeline (Lambda, SQS, webhooks) issuing <strong>7 document types</strong> for thousands of policies a day, with exponential backoff and jitter to protect downstream services.</li>
+                                <li>Cut on-call debugging of policy sync failures from <strong>8 hours to under 15 minutes</strong> with a reconciliation service joining 100K+ records across 4 internal systems via parallel batched queries.</li>
+                                <li>Owned the backend of a new OTM mandate payment method (Razorpay, PayU) that blocks the premium in the customer's account and debits it only after policy approval.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>NestJS</li><li>AWS Lambda</li><li>SQS</li><li>Razorpay</li></ul>
+                        </div>
+                    </li>
+
+                    <li class="exp-item reveal" id="exp-ey">
+                        <p class="exp-period">Mar 2023 — Apr 2024</p>
+                        <div class="exp-body">
+                            <h3 class="exp-title">Associate Consultant · <a href="https://www.ey.com" target="_blank" rel="noopener noreferrer">EY <span aria-hidden="true">↗</span></a></h3>
+                            <p class="exp-place">Client: Tata AIG · Gurugram</p>
+                            <ul class="exp-bullets">
+                                <li>Replaced a slow vendor CRM with an in-house backend (Node.js, MongoDB) as the sole backend engineer, so features for thousands of agents shipped without vendor delays. Mentored 2 junior engineers.</li>
+                                <li>Designed a multi-tier cache (Redis, then MongoDB with a 7-day TTL) in front of the Vaahan and CKYC government APIs: <strong>80%</strong> fewer Vaahan calls and lookups from <strong>3s to 500ms</strong>, even during upstream outages.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>TypeScript</li><li>MongoDB</li><li>Redis</li></ul>
+                        </div>
+                    </li>
+
+                    <li class="exp-item reveal" id="exp-henceforth">
+                        <p class="exp-period">Mar 2021 — Feb 2023</p>
+                        <div class="exp-body">
+                            <h3 class="exp-title">Jr. Node.js Engineer · Henceforth Solutions</h3>
+                            <p class="exp-place">Promoted from intern · Mohali</p>
+                            <ul class="exp-bullets">
+                                <li>Shipped backends for <strong>5+ products</strong> end to end, including a ride-hailing app with <strong>1 lakh monthly active users</strong>, built on Redis pub/sub fan-out across horizontally scaled WebSocket servers for live location, matching and chat.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>WebSockets</li><li>Redis</li><li>MongoDB</li></ul>
+                        </div>
+                    </li>
+                </ol>
+
+                <a href="Siddharth-Aswal-Resume.pdf" download="Siddharth-Aswal-Resume.pdf" class="text-link more-link">Download full resume <span aria-hidden="true">↓</span></a>
+            </section>
+
+            <!-- AI Workflow -->
+            <section id="ai-workflow" class="section" aria-labelledby="ai-title">
+                <h2 class="section-title" id="ai-title">AI Workflow</h2>
+                <p class="lead reveal">I build with AI coding agents inside guardrails, and I've written the tests that grade them.</p>
+
+                <div class="aiw-block reveal">
+                    <div class="aiw-head">
+                        <h3>Guarded agent workflow</h3>
+                        <span class="aiw-where">Equabli · 7 repos</span>
+                    </div>
+                    <ol class="steps" aria-label="Workflow stages">
+                        <li>Plan</li><li>Test</li><li>Review</li><li>Simplify</li>
+                    </ol>
+                    <p>Agents plan changes, write and run tests, review the diff and simplify it, across 7 repos. A pre-execution hook and <strong>160 permission rules</strong> block git writes and database access, so agents never touch customer data.</p>
+                    <ul class="tags" aria-label="Tools"><li>Claude Code</li><li>Cursor</li></ul>
                 </div>
 
-                <div class="experience-list">
-
-                    <div class="exp-item reveal">
-                        <div class="exp-meta">
-                            <span class="exp-period">Apr 2024 – Jan 2026</span>
-                            <a href="https://tataaig.com" target="_blank" rel="noopener noreferrer" class="exp-company">Tata AIG ↗</a>
-                        </div>
-                        <div class="exp-body">
-                            <h3 class="exp-title">Software Engineer</h3>
-                            <ul class="exp-bullets">
-                                <li>Built event-driven Lambda + SQS + SNS document pipeline for the motor insurance vertical (₹8,000 Cr+ annual revenue), serving thousands of customers daily with <strong>99.9% delivery reliability</strong>.</li>
-                                <li>Designed reporting pipeline generating 70K+ record reports, reducing sync-failure detection time by <strong>70%</strong> across downstream systems.</li>
-                                <li>Integrated NestJS/ReactJS support portal with 3 core systems via real-time event streams, cutting MTTR by <strong>40%</strong>.</li>
-                            </ul>
-                            <div class="exp-tags">
-                                <span>TypeScript</span><span>NestJS</span><span>AWS Lambda</span><span>SQS</span><span>SNS</span><span>React.js</span>
-                            </div>
-                        </div>
+                <div class="aiw-block reveal">
+                    <div class="aiw-head">
+                        <h3>Evaluating coding agents</h3>
+                        <span class="aiw-where">Mercor · SWE-bench</span>
                     </div>
+                    <p>Built agentic coding tasks from real open-source issues, defined the TypeScript interface contracts a solution must meet, and wrote the rubrics judge models use to score AI-generated fixes on function, robustness and style.</p>
+                </div>
 
-                    <div class="exp-item reveal">
-                        <div class="exp-meta">
-                            <span class="exp-period">Mar 2023 – Apr 2024</span>
-                            <a href="https://ey.com" target="_blank" rel="noopener noreferrer" class="exp-company">EY ↗</a>
-                        </div>
-                        <div class="exp-body">
-                            <h3 class="exp-title">Associate Consultant</h3>
-                            <ul class="exp-bullets">
-                                <li>Built server-side microservices for end-to-end quote generation and issuance, automating underwriting logic across 5+ product lines and cutting quote turnaround <strong>from days to minutes</strong>.</li>
-                                <li>Delivered a full-stack CRM replacing a legacy platform with rule-based orchestration and priority queues, improving resolution efficiency by <strong>60%</strong>.</li>
-                                <li>Automated endorsement processing for millions of insurance records, reducing manual intervention by <strong>50%</strong>.</li>
-                            </ul>
-                            <div class="exp-tags">
-                                <span>Node.js</span><span>NestJS</span><span>PostgreSQL</span><span>DynamoDB</span><span>AWS</span>
-                            </div>
-                        </div>
+                <div class="aiw-block reveal">
+                    <div class="aiw-head">
+                        <h3>Evaluating my own AI</h3>
+                        <span class="aiw-where">This site</span>
                     </div>
-
-                    <div class="exp-item reveal">
-                        <div class="exp-meta">
-                            <span class="exp-period">Mar 2021 – Feb 2023</span>
-                            <span class="exp-company">Henceforth Solutions</span>
-                        </div>
-                        <div class="exp-body">
-                            <h3 class="exp-title">Jr. Node.js Engineer</h3>
-                            <ul class="exp-bullets">
-                                <li>Built backend services for 3 Web3 applications from scratch, handling <strong>50K+ monthly active users</strong> at 99% uptime.</li>
-                                <li>Set up Redis pub/sub WebSocket infrastructure for real-time messaging across distributed instances — <strong>sub-50ms latency</strong>.</li>
-                                <li>Scaled ride-hailing backend to <strong>10K+ concurrent WebSocket connections</strong> via message queues with zero data loss in matching flows.</li>
-                            </ul>
-                            <div class="exp-tags">
-                                <span>Node.js</span><span>WebSockets</span><span>Redis</span><span>MongoDB</span><span>Web3</span>
-                            </div>
-                        </div>
-                    </div>
-
+                    <p>The assistant on this page is held to the same standard. An eval suite asks it rubric-checked questions (facts, made-up-skill traps, prompt-injection attempts, citations, JD analysis) and a separate judge model grades the answers. <span class="eval-score" data-eval hidden></span></p>
+                    <button type="button" class="link-button" data-open-chat>Ask the assistant <span aria-hidden="true">→</span></button>
                 </div>
             </section>
 
-            <!-- ── 03. Projects ── -->
-            <section id="projects" class="section" aria-label="Projects">
-                <div class="section-header reveal">
-                    <span class="section-num">03.</span>
-                    <h2 class="section-title">Projects</h2>
-                </div>
+            <!-- Projects -->
+            <section id="projects" class="section" aria-labelledby="projects-title">
+                <h2 class="section-title" id="projects-title">Projects</h2>
 
-                <!-- FEATURED: AI Chatbot -->
-                <div class="featured-project reveal" id="chatbot-project">
-                    <div class="featured-badge">
-                        <span class="live-dot"></span> LIVE DEMO
+                <article class="project reveal" id="proj-assistant">
+                    <div class="project-head">
+                        <h3>AI Portfolio Assistant</h3>
+                        <span class="badge"><span class="live-dot" aria-hidden="true"></span>Live on this page</span>
                     </div>
-                    <div class="featured-content">
-                        <div class="featured-text">
-                            <p class="featured-overline">Featured Project</p>
-                            <h3 class="featured-title">AI Portfolio Chatbot</h3>
-                            <div class="featured-desc">
-                                <p>
-                                    A <strong>Gemini-powered AI assistant</strong> embedded into this portfolio that can answer any question about my skills, experience, and projects in real time. Built with a custom knowledge base, semantic caching (Redis), conversation memory, and sub-second response optimization — deployable via Vercel serverless functions.
-                                </p>
-                                <p class="featured-cta-text">
-                                    👇 <strong>It's live on this page.</strong> Click the chat button in the bottom-right corner to try it yourself.
-                                </p>
-                            </div>
-                            <div class="featured-tech">
-                                <span>Gemini AI</span><span>Node.js</span><span>Redis</span><span>Vercel</span><span>Serverless</span>
-                            </div>
-                            <div class="featured-links">
-                                <button class="btn-try-chat" id="open-chat-btn" aria-label="Open AI chatbot">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                                    Try it now
-                                </button>
-                                <a href="https://github.com/Sidd404" target="_blank" rel="noopener noreferrer" class="btn-ghost">View on GitHub ↗</a>
-                            </div>
-                        </div>
-                        <div class="featured-visual chatbot-visual">
-                            <div class="chat-preview">
-                                <div class="chat-preview-header">
-                                    <span class="chat-preview-dot"></span>
-                                    <span class="chat-preview-title">Ask Siddharth's AI</span>
-                                </div>
-                                <div class="chat-preview-messages">
-                                    <div class="cpm bot">What tech does Siddharth specialize in?</div>
-                                    <div class="cpm user">Node.js, NestJS, AWS Lambda, Redis, and TypeScript — 4+ years building scalable backend systems.</div>
-                                    <div class="cpm bot">Tell me about his Rate Limiter project.</div>
-                                    <div class="cpm user">Validated 1M+ req/s with Autocannon across replicas using Redis Lua atomic scripting...</div>
-                                </div>
-                                <div class="chat-preview-input">
-                                    <span>Ask anything...</span>
-                                    <div class="chat-preview-send">→</div>
-                                </div>
-                            </div>
-                        </div>
+                    <p>A recruiter-facing assistant that answers questions about my work and checks job descriptions against my profile. Built on Gemini and Vercel serverless functions.</p>
+                    <ul class="exp-bullets">
+                        <li><strong>Cited answers.</strong> The model fetches profile sections through function calling, and the server attaches the sections it actually used as sources that scroll the page to the evidence.</li>
+                        <li><strong>JD match analyzer.</strong> Paste a job description to see every requirement mapped to evidence. Server-side checks drop uncited claims, and the fit score is computed in code, not by the model.</li>
+                        <li><strong>Production basics.</strong> Streaming over server-sent events, Zod validation, prompt-injection guardrails, an origin allowlist, retries with backoff and jitter, a fallback model and structured logs.</li>
+                        <li><strong>Evaluated.</strong> Graded by an automated eval suite with a judge model. <span class="eval-score" data-eval hidden></span></li>
+                    </ul>
+                    <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>Gemini</li><li>Function calling</li><li>SSE</li><li>Zod</li><li>Vercel</li></ul>
+                    <div class="project-links">
+                        <button type="button" class="btn" data-open-chat>Ask a question</button>
+                        <button type="button" class="btn btn-ghost" data-open-jd>Match a job description</button>
                     </div>
-                </div>
+                </article>
 
-                <!-- FEATURED: Rate Limiter -->
-                <div class="featured-project featured-project--alt reveal">
-                    <div class="featured-content">
-                        <div class="featured-visual rate-limiter-visual">
-                            <div class="rl-diagram">
-                                <div class="rl-header">
-                                    <span class="rl-dot"></span>
-                                    <span>rate-limiter.ts</span>
-                                </div>
-                                <div class="rl-code">
-                                    <div class="rl-line"><span class="kw">const</span> <span class="fn">checkLimit</span> = <span class="kw">async</span> () => {</div>
-                                    <div class="rl-line pl">  <span class="cm">// Atomic Lua script via Redis</span></div>
-                                    <div class="rl-line pl">  <span class="kw">const</span> result = <span class="kw">await</span> redis.<span class="fn">eval</span>(</div>
-                                    <div class="rl-line pl2">    luaScript, keys, args</div>
-                                    <div class="rl-line pl">  );</div>
-                                    <div class="rl-line pl">  <span class="kw">return</span> result === <span class="str">1</span>; <span class="cm">// allowed</span></div>
-                                    <div class="rl-line">}</div>
-                                </div>
-                                <div class="rl-metrics">
-                                    <div class="rl-metric"><span class="rl-num">1M+</span><span class="rl-label">req/s tested</span></div>
-                                    <div class="rl-metric"><span class="rl-num">0</span><span class="rl-label">race conditions</span></div>
-                                    <div class="rl-metric"><span class="rl-num">∞</span><span class="rl-label">horizontal scale</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="featured-text featured-text--right">
-                            <p class="featured-overline">Featured Project</p>
-                            <h3 class="featured-title">Distributed Rate Limiter</h3>
-                            <div class="featured-desc">
-                                <p>
-                                    Production-grade distributed rate limiter using <strong>Redis + Lua scripting</strong> to enforce atomic throttling across horizontally scaled microservices — zero race conditions, regardless of replica count. Validated <strong>1M+ req/s</strong> capacity via Autocannon load testing with full fault tolerance.
-                                </p>
-                            </div>
-                            <div class="featured-tech">
-                                <span>NestJS</span><span>Redis</span><span>Lua</span><span>Autocannon</span><span>Docker</span>
-                            </div>
-                            <div class="featured-links">
-                                <a href="https://github.com/Sidd404" target="_blank" rel="noopener noreferrer" class="btn-ghost">View on GitHub ↗</a>
-                            </div>
-                        </div>
+                <article class="project reveal" id="proj-rate-limiter">
+                    <div class="project-head">
+                        <h3>Distributed Rate Limiter</h3>
+                        <span class="project-year">2023</span>
                     </div>
-                </div>
-
-                <!-- Other Projects -->
-                <h3 class="other-projects-title reveal">Other Projects</h3>
-                <div class="projects-grid">
-
-                    <div class="project-card reveal">
-                        <div class="pc-header">
-                            <svg class="pc-folder" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                            <div class="pc-links">
-                                <a href="https://github.com/Sidd404" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                                </a>
-                            </div>
-                        </div>
-                        <h4 class="pc-title">NFTwist</h4>
-                        <p class="pc-desc">NFT marketplace for social content. Users mint NFTs from posts, reels, and stories — with built-in auction and secure blockchain settlement.</p>
-                        <div class="pc-tech"><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Web3</span></div>
+                    <p>A token-bucket rate limiter for horizontally scaled services. Lua scripts run multi-step updates atomically in a single Redis round-trip, so instances never race. Chaos-tested on Azure: Autocannon load across Docker containers while killing replicas mid-test to confirm correctness during partial failures.</p>
+                    <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>NestJS</li><li>TypeScript</li><li>Redis</li><li>Lua</li><li>Docker</li></ul>
+                    <div class="project-links">
+                        <a href="https://github.com/Sidd404" target="_blank" rel="noopener noreferrer" class="text-link">GitHub <span aria-hidden="true">↗</span></a>
                     </div>
+                </article>
 
-                    <div class="project-card reveal">
-                        <div class="pc-header">
-                            <svg class="pc-folder" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                            <div class="pc-links">
-                                <a href="https://github.com/Sidd404" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                                </a>
-                            </div>
-                        </div>
-                        <h4 class="pc-title">SharedChat</h4>
-                        <p class="pc-desc">Real-time messaging app with group chats, DMs, and media sharing. Built on Socket.io with Redis pub/sub for distributed message routing.</p>
-                        <div class="pc-tech"><span>Node.js</span><span>Socket.io</span><span>Redis</span><span>MongoDB</span></div>
-                    </div>
-
-                    <div class="project-card reveal">
-                        <div class="pc-header">
-                            <svg class="pc-folder" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                            <div class="pc-links">
-                                <a href="https://github.com/Sidd404" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                                </a>
-                            </div>
-                        </div>
-                        <h4 class="pc-title">Resale Force</h4>
-                        <p class="pc-desc">Sneaker resale platform with AI-powered counterfeit detection. Handles discovery, authentication, and marketplace listings end-to-end.</p>
-                        <div class="pc-tech"><span>Node.js</span><span>Express.js</span><span>MySQL</span><span>AI</span></div>
-                    </div>
-
+                <div class="other-projects reveal" id="proj-other">
+                    <h3 class="sub-title">Earlier projects</h3>
+                    <ul class="other-list">
+                        <li>
+                            <span class="other-name">Resale Force</span>
+                            <span class="other-desc">Sneaker resale platform with multi-site scraping and counterfeit detection.</span>
+                            <span class="other-tech">Node.js · Puppeteer · MySQL</span>
+                        </li>
+                        <li>
+                            <span class="other-name">SharedChat</span>
+                            <span class="other-desc">Real-time group and direct messaging with Redis pub/sub routing.</span>
+                            <span class="other-tech">Node.js · Socket.io · Redis</span>
+                        </li>
+                        <li>
+                            <span class="other-name">NFTwist</span>
+                            <span class="other-desc">Marketplace to mint and auction NFTs made from social posts.</span>
+                            <span class="other-tech">Node.js · MongoDB · Web3</span>
+                        </li>
+                    </ul>
                 </div>
             </section>
 
-            <!-- ── 04. Contact ── -->
-            <section id="contact" class="section section--contact" aria-label="Contact">
-                <div class="section-header reveal">
-                    <span class="section-num">04.</span>
-                    <h2 class="section-title">Contact</h2>
-                </div>
-
-                <div class="contact-body reveal">
-                    <h3 class="contact-headline">Let's build something great.</h3>
-                    <p class="contact-sub">
-                        I'm open to backend, full stack, and AI infrastructure roles. Whether you want to talk systems design, have a role in mind, or just want to say hi —
+            <!-- Contact -->
+            <section id="contact" class="section section--last" aria-labelledby="contact-title">
+                <h2 class="section-title" id="contact-title">Contact</h2>
+                <div class="reveal">
+                    <p class="contact-headline">Let's build something <span class="accent-word">reliable.</span></p>
+                    <p class="prose-muted">
+                        I'm open to backend, full stack and AI infrastructure roles. If you're hiring,
+                        <button type="button" class="inline-button" data-open-jd>paste your job description</button>
+                        to see how my experience maps to it, or just email me.
                     </p>
-                    <a href="mailto:aswalsiddharth99@gmail.com" class="btn-email">
-                        aswalsiddharth99@gmail.com
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    <a href="mailto:aswalsiddharth99@gmail.com" class="btn btn-email">
+                        aswalsiddharth99@gmail.com <span aria-hidden="true">→</span>
                     </a>
-                    <div class="contact-extras">
-                        <p class="contact-location">📍 Gurugram, India</p>
-                        <div class="contact-phone-links">
-                            <a href="tel:+919997490937" class="contact-phone-link">📞 +91 9997490937</a>
-                            <a href="https://wa.me/919997490937" target="_blank" rel="noopener noreferrer" class="contact-phone-link contact-whatsapp">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                                WhatsApp
-                            </a>
-                        </div>
-                    </div>
+                    <p class="contact-meta">
+                        Gurugram, India
+                        <span aria-hidden="true">·</span> <a href="tel:+919997490937" class="text-link">+91 99974 90937</a>
+                        <span aria-hidden="true">·</span> <a href="https://wa.me/919997490937" target="_blank" rel="noopener noreferrer" class="text-link">WhatsApp</a>
+                        <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/siddharth-aswal" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+                    </p>
                 </div>
 
-                <footer class="footer reveal">
-                    <p>Designed &amp; Built by <strong>Siddharth Aswal</strong></p>
-                    <p class="footer-copy">© 2026 · All rights reserved.</p>
+                <footer class="footer">
+                    <p>Designed and built by Siddharth Aswal · © 2026</p>
                 </footer>
             </section>
 
-        </main><!-- end .content -->
+        </main>
+    </div>
 
-    </div><!-- end .layout -->
-
-    <!-- ═══════════════════════════════════════
-         CHATBOT WIDGET
-    ═══════════════════════════════════════ -->
+    <!-- ─── AI assistant widget ─── -->
     <div class="chat-widget" id="chat-widget">
-        <!-- Bubble hint -->
-        <div class="hero-chat-bubble" id="hero-chat-bubble">
-            💬 Ask my AI anything
-        </div>
-
-        <button class="chat-toggle" id="chat-toggle" aria-label="Toggle AI chatbot">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chat-icon"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" class="chat-toggle" id="chat-toggle" aria-expanded="false" aria-controls="chat-window">
+            <svg class="chat-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <span class="chat-toggle-label">Ask my AI</span>
         </button>
 
-        <div class="chat-window" id="chat-window">
+        <div class="chat-window" id="chat-window" role="dialog" aria-label="AI assistant" aria-hidden="true">
             <div class="chat-header">
-                <div class="chat-title">
-                    <span class="status-dot"></span>
-                    <div>
-                        <h3>Siddharth's AI</h3>
-                        <p class="chat-subtitle">Ask about skills, projects, or experience</p>
-                    </div>
+                <div>
+                    <h2 class="chat-title">Siddharth's AI assistant</h2>
+                    <p class="chat-subtitle">Answers come from his profile, with sources.</p>
                 </div>
-                <button class="chat-close" id="chat-close" aria-label="Close chat">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <button type="button" class="chat-close" id="chat-close" aria-label="Close assistant">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
-            <div class="chat-messages" id="chat-messages">
-                <div class="message bot-message">
-                    Hi! I'm Siddharth's AI assistant. Ask me anything about his skills, projects, or experience!
-                </div>
-                <div class="suggested-questions" id="suggested-questions">
-                    <p class="suggestions-label">Quick questions:</p>
-                    <div class="suggestions-list">
-                        <button class="suggestion-chip" data-question="What are Siddharth's key skills?">Key skills</button>
-                        <button class="suggestion-chip" data-question="Tell me about the Rate Limiter project">Rate Limiter</button>
-                        <button class="suggestion-chip" data-question="What's his AWS experience?">AWS experience</button>
-                        <button class="suggestion-chip" data-question="Is he open to work?">Open to work?</button>
+
+            <div class="chat-tabs" role="tablist" aria-label="Assistant mode">
+                <button type="button" role="tab" class="chat-tab" id="tab-ask" data-tab="ask" aria-selected="true" aria-controls="panel-ask">Ask</button>
+                <button type="button" role="tab" class="chat-tab" id="tab-jd" data-tab="jd" aria-selected="false" aria-controls="panel-jd" tabindex="-1">Match a JD</button>
+            </div>
+
+            <!-- Ask -->
+            <div class="chat-panel" id="panel-ask" role="tabpanel" aria-labelledby="tab-ask">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message">
+                        <p class="message-text">Hi! Ask me anything about Siddharth's experience, skills or projects. Each answer links to the part of the page it came from.</p>
+                    </div>
+                    <div class="suggestions" id="suggestions">
+                        <button type="button" class="suggestion-chip" data-question="What does he do at Equabli?">Equabli work</button>
+                        <button type="button" class="suggestion-chip" data-question="How does he use AI in his work?">AI workflow</button>
+                        <button type="button" class="suggestion-chip" data-question="Is he a fit for my backend role?">Fit for my role?</button>
+                        <button type="button" class="suggestion-chip" data-question="Is he open to new roles?">Open to work?</button>
                     </div>
                 </div>
+                <form class="chat-input-area" id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Ask a question…" autocomplete="off" maxlength="1000" aria-label="Your question">
+                    <button type="submit" class="chat-send" id="chat-send" aria-label="Send">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </form>
             </div>
-            <form class="chat-input-area" id="chat-form">
-                <input type="text" id="chat-input" placeholder="Ask a question..." autocomplete="off">
-                <button type="submit" class="chat-send" aria-label="Send message">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                </button>
-            </form>
+
+            <!-- Match a JD -->
+            <div class="chat-panel" id="panel-jd" role="tabpanel" aria-labelledby="tab-jd" hidden>
+                <div class="jd-scroll">
+                    <form class="jd-form" id="jd-form">
+                        <label for="jd-input" class="jd-label">Paste a job description. You'll see each requirement matched to evidence from Siddharth's experience, including honest gaps.</label>
+                        <textarea id="jd-input" rows="8" maxlength="8000" placeholder="Paste the job description here…"></textarea>
+                        <div class="jd-row">
+                            <span class="jd-count" id="jd-count">0 / 8000</span>
+                            <button type="submit" class="btn" id="jd-submit">Analyze fit</button>
+                        </div>
+                        <p class="jd-note">Please don't paste confidential information. The text is sent to Google Gemini for analysis.</p>
+                    </form>
+                    <div class="jd-report" id="jd-report" aria-live="polite"></div>
+                </div>
+            </div>
         </div>
     </div>
 
+    <script src="sse-parser.js"></script>
     <script src="script.js"></script>
 </body>
 

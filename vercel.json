@@ -1,8 +1,14 @@
 {
-    "rewrites": [
+    "functions": {
+        "api/*.js": {
+            "maxDuration": 60
+        }
+    },
+    "redirects": [
         {
-            "source": "/api/(.*)",
-            "destination": "/api/$1"
+            "source": "/Siddharth-aswal-full-stack.pdf",
+            "destination": "/Siddharth-Aswal-Resume.pdf",
+            "permanent": false
         }
     ],
     "headers": [

@@ -1,97 +1,78 @@
-const { GoogleGenerativeAI } = require("@google/generative-ai");
-const { generateSystemPrompt, knowledgeBase } = require("./knowledge-base");
+// POST /api/chat → server-sent events
+//   token   { text }                 streamed answer text
+//   action  { type, id? }            page action (navigate | open_jd)
+//   sources [{ id, label, anchor }]  profile sections the answer used
+//   done    { model, latencyMs }
+//   error   { message }
+// GET /api/chat → { status, suggestedQuestions }
+
+const { answerQuestion } = require('./_lib/assistant');
+const { friendlyError, getClient } = require('./_lib/gemini');
+const { chatRequest, firstIssue } = require('./_lib/schemas');
+const { applyCors, readBody, startSse, log } = require('./_lib/http');
+const { suggestedQuestions } = require('./_lib/knowledge-base');
 
 module.exports = async (req, res) => {
-    // Add CORS headers to allow requests from any origin
-    res.setHeader('Access-Control-Allow-Credentials', true);
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
-    res.setHeader(
-        'Access-Control-Allow-Headers',
-        'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
-    );
+    if (!applyCors(req, res)) return res.status(403).json({ error: 'Origin not allowed.' });
+    if (req.method === 'OPTIONS') return res.status(204).end();
+    if (req.method === 'GET') return res.status(200).json({ status: 'online', suggestedQuestions });
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
 
-    // Handle OPTIONS request for CORS preflight
-    if (req.method === 'OPTIONS') {
-        res.status(200).end();
-        return;
-    }
-
-    // Handle GET request to return suggested questions
-    if (req.method === 'GET') {
-        return res.status(200).json({
-            suggestedQuestions: knowledgeBase.suggestedQuestions,
-            status: 'online'
-        });
-    }
-
-    if (req.method !== 'POST') {
-        return res.status(405).json({ error: 'Method not allowed' });
-    }
-
-    const { message, history = [] } = req.body;
-    const apiKey = process.env.GEMINI_API_KEY;
-
-    if (!apiKey) {
-        console.error("GEMINI_API_KEY is not set");
-        return res.status(500).json({ error: 'Server configuration error. Please contact the site owner.' });
-    }
-
-    if (!message) {
-        return res.status(400).json({ error: 'Message is required' });
-    }
+    const parsed = chatRequest.safeParse(readBody(req));
+    if (!parsed.success) return res.status(400).json({ error: firstIssue(parsed.error) });
 
     try {
-        const genAI = new GoogleGenerativeAI(apiKey);
-        const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-lite-preview" });
+        getClient();
+    } catch (err) {
+        const { status, message } = friendlyError(err);
+        log({ route: 'chat', status: 'config_error' });
+        return res.status(status).json({ error: message });
+    }
 
-        // Build conversation history from client
-        const conversationHistory = [
-            {
-                role: "user",
-                parts: [{ text: generateSystemPrompt() }]
+    const started = Date.now();
+    let ttftMs = null;
+    const controller = new AbortController();
+    res.on('close', () => {
+        if (!res.writableEnded) controller.abort();
+    });
+
+    const sse = startSse(res);
+    try {
+        const result = await answerQuestion(parsed.data, {
+            signal: controller.signal,
+            onToken: (text) => {
+                ttftMs ??= Date.now() - started;
+                sse.send('token', { text });
             },
-            {
-                role: "model",
-                parts: [{ text: "Understood! I'm Siddharth's AI assistant, ready to help recruiters and visitors learn about his professional background, skills, projects, and experience. I'll provide accurate, professional, and helpful responses based on his portfolio information. How can I help you today?" }]
-            }
-        ];
-
-        // Add previous conversation history if provided
-        if (history && history.length > 0) {
-            history.forEach(msg => {
-                conversationHistory.push({
-                    role: msg.role === 'user' ? 'user' : 'model',
-                    parts: [{ text: msg.content }]
-                });
-            });
-        }
-
-        const chat = model.startChat({
-            history: conversationHistory,
-            generationConfig: {
-                temperature: 0.4,
-            },
+            onAction: (action) => sse.send('action', action),
         });
-
-        const result = await chat.sendMessage(message);
-        const text = result.response.text();
-
-        return res.status(200).json({
-            reply: text,
-            suggestedQuestions: knowledgeBase.suggestedQuestions.slice(0, 3) // Return a few suggestions for follow-up
+        const latencyMs = Date.now() - started;
+        sse.send('sources', result.sources);
+        sse.send('done', { model: result.model, latencyMs });
+        log({
+            route: 'chat',
+            status: 'ok',
+            model: result.model,
+            retries: result.retries,
+            latencyMs,
+            ttftMs,
+            toolCalls: result.toolCalls,
+            sourceIds: result.sources.map((s) => s.id),
+            actions: result.actions.map((a) => a.type),
+            messageLength: parsed.data.message.length,
+            viewing: parsed.data.viewing ?? null,
         });
-    } catch (error) {
-        console.error("Error communicating with Gemini:", error);
-
-        // Provide user-friendly error messages
-        if (error.message?.includes('API key')) {
-            return res.status(500).json({ error: 'API configuration issue. Please try again later.' });
-        }
-        if (error.message?.includes('quota')) {
-            return res.status(429).json({ error: 'Service is temporarily busy. Please try again in a moment.' });
-        }
-
-        return res.status(500).json({ error: 'Something went wrong. Please try again.' });
+    } catch (err) {
+        const aborted = controller.signal.aborted;
+        if (!aborted) sse.send('error', { message: friendlyError(err).message });
+        log({
+            route: 'chat',
+            status: aborted ? 'client_closed' : 'error',
+            errorStatus: err.status ?? null,
+            error: String(err.message).slice(0, 200),
+            latencyMs: Date.now() - started,
+        });
+    } finally {
+        sse.end();
     }
 };
