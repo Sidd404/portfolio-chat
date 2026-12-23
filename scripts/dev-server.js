@@ -18,6 +18,7 @@ const TYPES = {
     '.pdf': 'application/pdf',
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
+    '.webp': 'image/webp',
     '.ico': 'image/x-icon',
 };
 const { redirects = [] } = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
