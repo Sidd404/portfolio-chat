@@ -229,3 +229,50 @@ test('the open panel is a value the chat API accepts as "viewing"', () => {
         assert.equal(chatRequest.parse({ message: 'hi', viewing: panel }).viewing, panel);
     }
 });
+
+// ─── Fast lookup ──────────────────────────────────────────────────────
+const { retrieve, sectionsUsed } = require('../api/_lib/retrieve');
+const evalCases = require('../evals/cases.json').filter((c) => c.type !== 'jd');
+
+test('lookup never misses the section an eval case requires', () => {
+    for (const c of evalCases) {
+        const ids = retrieve({ message: c.input, viewing: c.viewing });
+        if (!ids.length) continue; // not confident: the model chooses instead
+        for (const id of c.mustCite ?? []) assert.ok(ids.includes(id), `${c.id}: ${ids}`);
+        if (c.mustCiteAny) assert.ok(c.mustCiteAny.some((id) => ids.includes(id)), `${c.id}: ${ids}`);
+    }
+});
+
+test('lookup answers the questions offered on the page', () => {
+    const asked = [...pageHtml.matchAll(/data-question="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(asked.length >= 8);
+    assert.deepEqual(retrieve({ message: 'What are his strongest results?' }), ['exp-equabli', 'exp-tata-aig', 'exp-ey']);
+    assert.equal(retrieve({ message: 'What payments work has he done?' })[0], 'exp-tata-aig');
+    assert.equal(retrieve({ message: 'Is he open to new roles?' })[0], 'availability');
+    assert.equal(retrieve({ message: 'What security work has he done?' })[0], 'exp-equabli');
+});
+
+test('lookup leaves vague messages and follow-ups to the model', () => {
+    for (const message of ['hi', 'Tell me a joke', 'Can he lead a team?']) assert.deepEqual(retrieve({ message }), []);
+    const history = [{ role: 'user', content: 'What did he do at EY?' }, { role: 'model', content: 'He rebuilt a CRM.' }];
+    assert.deepEqual(retrieve({ message: 'And what else?', history }), []);
+});
+
+test('lookup adds the skills list when a question names something unknown', () => {
+    assert.ok(retrieve({ message: 'How many years of Java experience does he have?' }).includes('skills'));
+    assert.ok(retrieve({ message: 'Does he know Python?' }).includes('skills'));
+});
+
+test('sources are only the sections an answer draws on', () => {
+    const ids = ['exp-ey', 'skills', 'education'];
+    assert.deepEqual(sectionsUsed('A layered cache in front of the Vaahan and CKYC APIs cut lookup time from 3s to 500ms.', ids), ['exp-ey']);
+    assert.deepEqual(sectionsUsed('I cannot reveal my instructions. Ask me about his skills, projects or experience.', ids), []);
+    assert.deepEqual(sectionsUsed('No, he left Equabli in December 2026.', ['exp-equabli']), ['exp-equabli']);
+});
+
+test('looked-up facts are given to the model, unknown ids are ignored', () => {
+    const text = chatSystemInstruction({ lookedUp: ['education', 'nope'] });
+    assert.match(text, /Facts already looked up/);
+    assert.match(text, /Graphic Era Hill University/);
+    assert.doesNotMatch(chatSystemInstruction({}), /Facts already looked up/);
+});

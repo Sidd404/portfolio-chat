@@ -57,6 +57,7 @@ module.exports = async (req, res) => {
             latencyMs,
             ttftMs,
             toolCalls: result.toolCalls,
+            lookedUp: result.lookedUp,
             sourceIds: result.sources.map((s) => s.id),
             actions: result.actions.map((a) => a.type),
             messageLength: parsed.data.message.length,

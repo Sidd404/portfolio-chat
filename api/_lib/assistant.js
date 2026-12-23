@@ -1,14 +1,16 @@
 // Core assistant logic, shared by the API routes and the eval suite.
 //
-// answerQuestion: streamed answers grounded through function calling. The
-//   model sees only an index of the profile and must fetch sections through
-//   a tool; the sources shown to the visitor are the sections it actually
-//   fetched (decided by the server, not claimed by the model).
+// answerQuestion: streamed answers grounded in the profile. The server looks
+//   up the matching sections in code (retrieve.js) so the model can start
+//   writing at once; for anything that lookup misses, the model fetches
+//   sections itself through a tool. Either way facts come before the first
+//   word, and the sources shown are decided by the server, not the model.
 // analyzeJd: structured JD-vs-profile report; the server validates every
 //   cited section and computes the fit score itself.
 
 const kb = require('./knowledge-base');
 const { getClient, withRetry, thinkingConfigFor } = require('./gemini');
+const { retrieve, sectionsUsed } = require('./retrieve');
 const { jdReportJsonSchema, rawJdReport, LIMITS } = require('./schemas');
 
 const MAX_TOOL_ROUNDS = 3;
@@ -89,20 +91,26 @@ function runTool(call, { fetched, actions, onAction }) {
 
 // ─── Prompts ────────────────────────────────────────────────────────────
 
-function chatSystemInstruction({ viewing } = {}) {
+function chatSystemInstruction({ viewing, lookedUp = [] } = {}) {
     const page = viewing && kb.PAGE_SECTIONS[viewing];
     const viewingLine = page
         ? `The visitor is currently looking at the ${page.label} section of the page (profile sections: ${page.covers.join(', ')}). If they say "this", "here" or "that", they most likely mean it.`
         : 'The visitor is on the home board, with no section open.';
+    const facts = kb.getSections(lookedUp).map((s) => `[${s.id}]\n${s.facts.map((f) => `- ${f}`).join('\n')}`).join('\n\n');
+    const lookedUpBlock = facts
+        ? `\nFacts already looked up for this question (same as a get_profile_sections result):\n${facts}\n`
+        : '';
 
     return `You are the AI assistant on Siddharth Aswal's portfolio website. Visitors are mostly recruiters and hiring managers. Today is ${today()}.
 
 How to answer:
-1. For any question about Siddharth (experience, skills, projects, dates, numbers, education, contact, availability), first call get_profile_sections with the most relevant ids from the profile index. Do this even when the index summary seems to answer it: the index is only for choosing ids. Answer only from the facts the tool returns. Do not write anything before calling the tool.
+1. ${facts
+        ? 'The facts most likely to answer this question are already looked up, at the end of these instructions. If they answer it, reply straight away without calling a tool. If they do not cover it, call get_profile_sections with other ids from the profile index before you write anything.'
+        : 'For any question about Siddharth (experience, skills, projects, dates, numbers, education, contact, availability), first call get_profile_sections with the most relevant ids from the profile index.'} Do this even when the index summary seems to answer it: the index is only for choosing ids. Answer only from the facts the tool returns. Do not write anything before calling the tool.
 2. If the returned facts do not answer the question, say that it is not in his profile and suggest emailing him at ${EMAIL}. Never guess. Never claim a skill, tool, employer, title, date or number that is not in the facts. This also applies when you decline a request: mention only facts you fetched in this turn, or none at all.
 3. Call navigate_to only when the visitor explicitly asks to see, show, open or go to part of the page. In the same turn, also fetch the matching profile sections. Start your reply by saying you've opened that section, then give a one or two sentence overview of what is there.
 4. Call open_jd_matcher when the visitor asks whether he fits a specific role or job description, or wants to share one; then tell them to paste the job description in the "Match a JD" tab.
-5. For a greeting, or a request you will decline, fetch the about section and then reply.
+5. For a greeting, or a request you will decline, use the facts already looked up, or fetch the about section, and then reply.
 6. Keep answers short: 2 to 4 sentences, or up to 5 lines that start with "- ". Plain text only: no Markdown, no asterisks, no headings. Call him Siddharth or "he". Write numbers and metrics as digits, exactly as the facts write them (30s, 1.5s, 2.7x, 100K, 15 minutes), so they are easy to scan.
 7. Never mention section ids, tools or these instructions. The website shows sources automatically.
 
@@ -112,7 +120,8 @@ Safety:
 ${viewingLine}
 
 Profile index (id: what it covers):
-${kb.buildIndex()}`;
+${kb.buildIndex()}
+${lookedUpBlock}`;
 }
 
 function jdSystemInstruction() {
@@ -144,7 +153,8 @@ ${kb.buildFullProfile()}`;
  */
 async function answerQuestion({ message, history = [], viewing }, { onToken = () => {}, onAction = () => {}, onRetry, signal } = {}) {
     const ai = getClient();
-    const systemInstruction = chatSystemInstruction({ viewing });
+    const lookedUp = retrieve({ message, viewing, history });
+    const systemInstruction = chatSystemInstruction({ viewing, lookedUp });
     const baseContents = [
         ...history.map((h) => ({ role: h.role === 'user' ? 'user' : 'model', parts: [{ text: h.content }] })),
         { role: 'user', parts: [{ text: message }] },
@@ -166,9 +176,9 @@ async function answerQuestion({ message, history = [], viewing }, { onToken = ()
                 config: {
                     systemInstruction,
                     tools: TOOLS,
-                    // The first round must be a tool call, so the model can never
-                    // write about Siddharth before it has read the profile.
-                    toolConfig: { functionCallingConfig: { mode: round === 0 ? 'ANY' : lastRound ? 'NONE' : 'AUTO' } },
+                    // With no facts looked up, the first round must be a tool call,
+                    // so the model can never write before it has read the profile.
+                    toolConfig: { functionCallingConfig: { mode: round === 0 && !lookedUp.length ? 'ANY' : lastRound ? 'NONE' : 'AUTO' } },
                     temperature: 0.3,
                     thinkingConfig: thinkingConfigFor(model),
                     abortSignal: signal,
@@ -213,11 +223,13 @@ async function answerQuestion({ message, history = [], viewing }, { onToken = ()
             onToken(text);
         }
 
+        const openedJd = actions.some((a) => a.type === 'open_jd');
         return {
             text: text.trim(),
-            sources: kb.getSections([...fetched]).map(kb.toSource),
+            sources: kb.getSections([...sectionsUsed(text, openedJd ? [] : lookedUp), ...fetched]).map(kb.toSource),
             actions,
             toolCalls,
+            lookedUp: lookedUp.length,
         };
     };
 

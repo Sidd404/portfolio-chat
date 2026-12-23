@@ -5,8 +5,10 @@
 const { GoogleGenAI } = require('@google/genai');
 
 const MODELS = {
-    primary: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
-    fallback: process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.1-flash-lite',
+    // Order chosen by time to first word in side-by-side runs (Dec 2026); both
+    // models have slow moments, so re-measure before relying on it.
+    primary: process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite',
+    fallback: process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite',
     judge: process.env.GEMINI_JUDGE_MODEL || 'gemini-2.5-flash',
 };
 

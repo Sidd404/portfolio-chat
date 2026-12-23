@@ -296,21 +296,21 @@
                             <div><dt>eval cases passed</dt><dd data-eval-passed>32/32</dd></div>
                             <div><dt>invented facts</dt><dd data-eval-invented>0</dd></div>
                             <div><dt>median first token</dt><dd>1.2s</dd></div>
-                            <div><dt>unit tests</dt><dd>22</dd></div>
+                            <div><dt>unit tests</dt><dd>28</dd></div>
                         </dl>
                         <p>It answers recruiters' questions from my profile with cited sources, and maps any job description to evidence from my experience. Built as a production service on Node.js, Gemini and Vercel.</p>
                         <ol class="flow" aria-label="How a question is answered">
                             <li><strong>Validate</strong><span>Zod, origin allowlist</span></li>
-                            <li><strong>Retrieve</strong><span>Gemini tool calls</span></li>
+                            <li><strong>Retrieve</strong><span>code lookup, tool calls</span></li>
                             <li><strong>Verify</strong><span>server-side citations</span></li>
                             <li><strong>Stream</strong><span>SSE, retry and fallback</span></li>
                         </ol>
                         <h4>Key decisions</h4>
                         <div class="decisions">
-                            <details open><summary>Retrieval through tools, not prompt stuffing</summary><p>The model sees only an index of my profile and must fetch sections through function calls. Sources come from what it actually fetched, so it can't cite something it never read. The trade-off is one extra model round-trip per answer.</p></details>
+                            <details open><summary>Look up first, then write</summary><p>The server matches each question to the right parts of my profile in code, so the model has the facts before its first word and can't answer from memory. When the match is weak, the model fetches sections itself through function calls. The first version always did it that way, which cost a second model call on every answer. The trade-off is a small keyword index to maintain.</p></details>
                             <details><summary>The model classifies, code decides</summary><p>In job matching, Gemini labels each requirement as a match, partial or gap. The server rejects any claim without a real cited section and computes the fit score itself, so the number is reproducible and explainable.</p></details>
                             <details><summary>Retries that never duplicate text</summary><p>Transient failures retry with exponential backoff and jitter, then fall back to a second model, but only before the first token streams. Each request is bounded by a 15s timeout and a 40s overall deadline.</p></details>
-                            <details><summary>Evaluated like a product, not a demo</summary><p>32 cases cover facts, made-up-skill traps, prompt injection, page actions and job matching, graded by deterministic checks plus a separate judge model. The suite caught two real bugs before launch: timeouts that never retried, and page navigation that answered without sources.</p></details>
+                            <details><summary>Evaluated like a product, not a demo</summary><p>32 cases cover facts, made-up-skill traps, prompt injection, page actions and job matching, graded by deterministic checks plus a separate judge model. It has caught three real bugs so far: timeouts that never retried, navigation that answered without sources, and a skill that isn't on my resume, named in a reply that skipped the lookup.</p></details>
                             <details><summary>What comes next</summary><p>Per-visitor rate limiting using my token-bucket limiter, and running the eval suite in CI on every push.</p></details>
                         </div>
                         <footer class="detail-foot">
