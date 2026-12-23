@@ -92,7 +92,7 @@ h1, h2, h3, h4 { color: var(--ink); font-family: var(--display); font-weight: 70
 .tile-link:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
 button.tile-link { text-align: left; }
 
-.tile--intro    { grid-area: 1 / 1 / 3 / 7;   background: var(--accent); color: #dcebe0; padding: 28px 44% 28px 28px; }
+.tile--intro    { grid-area: 1 / 1 / 3 / 7;   background: var(--accent); color: #dcebe0; padding: 28px 24px 28px 45%; }
 .tile--work     { grid-area: 1 / 7 / 3 / 10; }
 .tile--result   { grid-area: 1 / 10 / 2 / 13; background: var(--lime); color: var(--ink); }
 .tile--ask      { grid-area: 2 / 10 / 3 / 13; }
@@ -112,17 +112,17 @@ button.tile-link { text-align: left; }
     overflow: hidden;
     container-type: size; /* lets the photo size itself from the tile */
     border-radius: inherit;
-    background: radial-gradient(circle at 77% 48%, #2a765b 0%, rgba(42, 118, 91, 0.5) 20%, rgba(42, 118, 91, 0) 42%);
+    background: radial-gradient(circle at 22% 48%, #2a765b 0%, rgba(42, 118, 91, 0.5) 20%, rgba(42, 118, 91, 0) 42%);
 }
 .intro-photo img {
     position: absolute;
-    bottom: 0; left: 77%;
+    bottom: 0; left: 22%;
     /* Tall enough to fill the tile, never so wide that it reaches the text. */
-    width: max(48cqw, min(80cqw, 90cqh)); height: auto;
+    width: max(46cqw, min(74cqw, 90cqh)); height: auto;
     max-width: none;
     transform: translateX(-50%);
-    -webkit-mask-image: linear-gradient(to right, transparent 1%, #000 26%);
-    mask-image: linear-gradient(to right, transparent 1%, #000 26%);
+    -webkit-mask-image: linear-gradient(to left, transparent 8%, #000 27%);
+    mask-image: linear-gradient(to left, transparent 8%, #000 27%);
 }
 .intro-status { font-size: 0.875rem; }
 .intro-main { margin: auto 0; padding: 16px 0; }
