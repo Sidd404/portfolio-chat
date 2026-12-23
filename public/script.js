@@ -1,98 +1,19 @@
-/* ─── script.js ─── */
+/* ─── script.js ───
+   The AI assistant: chat, job matching and the live eval score.
+   Panels and navigation live in board.js. */
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isNarrow = () => window.matchMedia('(max-width: 640px)').matches;
+const isNarrow = () => window.matchMedia('(max-width: 720px)').matches;
 
-// ═══════════════════════════════════════
-// 1. Scroll reveal
-// ═══════════════════════════════════════
-const revealEls = document.querySelectorAll('.reveal');
-if (reducedMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('visible'));
-} else {
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach((el) => revealObserver.observe(el));
-}
-
-// ═══════════════════════════════════════
-// 2. Scroll-spy (also tells the assistant what the visitor is looking at)
-// ═══════════════════════════════════════
-const sections = document.querySelectorAll('main .section');
-const navLinks = document.querySelectorAll('.nav-link');
-let currentSection = 'about';
-
-// The active section is the last one whose top has passed 40% of the
-// viewport; at the very bottom of the page it is the last section. Computed
-// from positions on every scroll/resize, so jumps and resizes can't leave a
-// stale highlight.
-function updateActiveSection() {
-    const line = window.innerHeight * 0.4;
-    let active = sections[0].id;
-    sections.forEach((s) => {
-        if (s.getBoundingClientRect().top <= line) active = s.id;
-    });
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    if (atBottom) active = sections[sections.length - 1].id;
-    if (active === currentSection && document.querySelector('.nav-link.active')) return;
-    currentSection = active;
-    navLinks.forEach((link) => link.classList.toggle('active', link.dataset.section === currentSection));
-}
-
-let spyFrame = null;
-const scheduleSpy = () => {
-    if (spyFrame) return;
-    spyFrame = requestAnimationFrame(() => {
-        spyFrame = null;
-        updateActiveSection();
-    });
-};
-window.addEventListener('scroll', scheduleSpy, { passive: true });
-window.addEventListener('resize', scheduleSpy);
-updateActiveSection();
-
-// ═══════════════════════════════════════
-// 3. Smooth scroll + flash highlight
-// ═══════════════════════════════════════
-function scrollToAnchor(id, { flash = false } = {}) {
-    const target = document.getElementById(id);
-    if (!target) return;
-    // Whole sections are too tall to centre or highlight; jump to their top.
-    const isSection = target.classList.contains('section');
-    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: flash && !isSection ? 'center' : 'start' });
-    if (flash && !isSection) {
-        target.classList.remove('flash');
-        void target.offsetWidth; // restart the animation
-        target.classList.add('flash');
-        setTimeout(() => target.classList.remove('flash'), 2600);
-    }
-}
-
-document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-        const id = a.getAttribute('href').slice(1);
-        if (!id || !document.getElementById(id)) return;
-        e.preventDefault();
-        scrollToAnchor(id);
-        history.replaceState(null, '', `#${id}`);
-    });
-});
-
-// Called by source chips and assistant actions. On phones the chat covers
-// the page, so close it first.
+// Called by source chips and assistant actions: opens the matching panel. On
+// phones the chat covers the page, so close it first.
 function showOnPage(anchor) {
     if (isNarrow()) closeChat();
-    setTimeout(() => scrollToAnchor(anchor, { flash: true }), isNarrow() ? 220 : 0);
+    window.board.show(anchor, { highlight: true, focus: isNarrow() });
 }
 
 // ═══════════════════════════════════════
-// 4. Assistant widget: open / close / tabs
+// 1. Assistant widget: open / close / tabs
 // ═══════════════════════════════════════
 const chatToggle = document.getElementById('chat-toggle');
 const chatWindow = document.getElementById('chat-window');
@@ -110,6 +31,7 @@ function openChat(tab) {
     chatToggle.setAttribute('aria-expanded', 'true');
     chatWindow.classList.add('open');
     chatWindow.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('chat-open');
     switchTab(tab || currentTab);
 }
 
@@ -119,6 +41,7 @@ function closeChat() {
     chatToggle.setAttribute('aria-expanded', 'false');
     chatWindow.classList.remove('open');
     chatWindow.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('chat-open');
 }
 
 let currentTab = 'ask';
@@ -171,7 +94,7 @@ function sourceChip(source) {
 }
 
 // ═══════════════════════════════════════
-// 5. Ask: streamed answers with sources
+// 2. Ask: streamed answers with sources
 // ═══════════════════════════════════════
 const chatForm = document.getElementById('chat-form');
 const chatSend = document.getElementById('chat-send');
@@ -199,8 +122,25 @@ function setBusy(value) {
     chatSend.disabled = value;
 }
 
-document.querySelectorAll('.suggestion-chip').forEach((chip) => {
-    chip.addEventListener('click', () => sendMessage(chip.dataset.question));
+// Any element with data-question (chat suggestions, board chips, role pages)
+// opens the chat and asks it.
+function askInChat(question) {
+    openChat('ask');
+    if (busy) chatInput.value = question; // an answer is still streaming; keep it ready
+    else sendMessage(question);
+}
+document.querySelectorAll('[data-question]').forEach((node) => {
+    node.addEventListener('click', () => askInChat(node.dataset.question));
+});
+
+const askForm = document.getElementById('ask-form');
+const askInput = document.getElementById('ask-input');
+askForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = askInput.value.trim();
+    if (text) askInChat(text);
+    else openChat('ask');
+    askInput.value = '';
 });
 
 chatForm.addEventListener('submit', (e) => {
@@ -231,7 +171,7 @@ async function sendMessage(text) {
         const res = await fetch('/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: text, history, viewing: currentSection }),
+            body: JSON.stringify({ message: text, history, viewing: window.board.current || undefined }),
         });
         if (!res.ok || !res.body) {
             const data = await res.json().catch(() => ({}));
@@ -289,7 +229,7 @@ async function sendMessage(text) {
 }
 
 // ═══════════════════════════════════════
-// 6. Match a JD
+// 3. Match a JD
 // ═══════════════════════════════════════
 const jdForm = document.getElementById('jd-form');
 const jdSubmit = document.getElementById('jd-submit');
@@ -402,7 +342,7 @@ function renderReport(r) {
 }
 
 // ═══════════════════════════════════════
-// 7. Eval score (written by `npm run eval`)
+// 4. Eval score (written by `npm run eval`)
 // ═══════════════════════════════════════
 fetch('eval-summary.json', { cache: 'no-cache' })
     .then((res) => (res.ok ? res.json() : null))

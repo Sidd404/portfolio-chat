@@ -3,52 +3,53 @@
 // Every fact here comes from Siddharth's resumes or the portfolio page itself.
 // Each section has a stable `id` (what the model cites), a human `label`
 // (what the source chip shows) and an `anchor` (the element id on the page
-// the chip scrolls to). Add facts here, never in prompts.
+// the chip opens). Add facts here, never in prompts.
 
 const sections = [
     {
         id: 'about',
         label: 'About',
         anchor: 'about',
-        summary: 'Who Siddharth is: backend engineer, 5+ years, current role, location, focus areas.',
+        summary: 'Who Siddharth is: backend-focused full stack engineer, 5+ years, most recent role, location, focus areas.',
         facts: [
             'Name: Siddharth Aswal. Location: Gurugram, India.',
-            'Backend engineer with 5+ years of experience building scalable, production APIs and services.',
-            'Core stack: Node.js, TypeScript, NestJS, PostgreSQL and AWS.',
-            'Focus: API design and performance optimization, across fintech and insurance.',
-            'Current role: Backend Engineer at Equabli (remote), since April 2026.',
-            'Career path: Henceforth Solutions (2021-2023), EY consulting for Tata AIG (2023-2024), Tata AIG (2024-2026), Mercor contract (Feb-Apr 2026), Equabli (Apr 2026-present).',
+            'Backend-focused full stack engineer with 5+ years of experience building event-driven, multi-tenant systems for fintech SaaS and insurtech.',
+            'Delivers services end to end, from design to production, with a focus on database performance, API security and payment flows.',
+            'Most recent role: Backend Engineer at Equabli (remote), April 2026 to December 2026.',
+            'Career path: Henceforth Solutions (May 2021 to Feb 2023), EY consulting for Tata AIG (Mar 2023 to Apr 2024), Tata AIG (Apr 2024 to Jan 2026), Mercor contract (Feb to Apr 2026), Equabli (Apr 2026 to Dec 2026).',
         ],
     },
     {
         id: 'skills',
         label: 'Skills',
         anchor: 'skills',
-        summary: 'Full skills list: languages, backend, databases, cloud/DevOps, security, concepts, frontend, tools.',
+        summary: 'Full skills list: backend, frontend, databases, cloud/DevOps, observability, architecture, testing, security, AI and LLM, process.',
         facts: [
-            'Languages: TypeScript, JavaScript, SQL.',
-            'Backend: Node.js, NestJS, Express.js, RESTful APIs, WebSockets, Zod, Jest (unit and integration testing).',
-            'Databases: PostgreSQL (query optimization, EXPLAIN, CTEs, LATERAL joins, index design), MongoDB, Redis, DynamoDB.',
-            'Cloud / DevOps: AWS (Lambda, SQS, SNS, S3, SES, EC2, CloudFormation, CodeCommit, CodeDeploy, CodePipeline), CloudWatch (monitoring, logs, alerting), Azure, Docker, Git, GitHub, CI/CD.',
-            'Security: JWT (RS256), SSO, OWASP issues such as IDOR and XSS, object-level authorization.',
-            'Concepts: API design, data modeling, microservices, multi-tenant systems, event-driven architecture, serverless, distributed systems, scalability, caching, system design.',
-            'Frontend: React.js, HTML, CSS.',
-            'Tools: Claude Code, Cursor, Postman, Autocannon.',
+            'Backend: Node.js, NestJS, Express.js, SQL, REST APIs, GraphQL, webhooks, API documentation (Swagger, OpenAPI), WebSockets, Socket.IO, SSE, Zod.',
+            'Frontend: TypeScript, JavaScript (ES6+), React.js, Redux, HTML, CSS.',
+            'Databases: PostgreSQL (query optimization, EXPLAIN ANALYZE, CTEs, window functions, indexing), MySQL, MongoDB, Redis, DynamoDB, TypeORM.',
+            'Cloud and DevOps: AWS (Lambda, API Gateway, SQS, SNS, S3, EC2, ECS, CloudWatch, CodePipeline), Docker, Kubernetes, Kafka, CI/CD, Git, GitHub, Azure.',
+            'Observability: Grafana, CloudWatch, logging, monitoring, debugging, production troubleshooting.',
+            'Architecture and design: system design (HLD), low level design (OOP, SOLID, design patterns), microservices, distributed systems, event-driven architecture, serverless, message queues, caching, API design, third-party API integrations, data modeling, multi-tenant systems, scalability, fault tolerance, data structures and algorithms.',
+            'Testing: test driven development (TDD), Jest, Mocha, Chai, unit, integration and E2E testing, Postman.',
+            'Security: JWT, SSO, OWASP Top 10 (IDOR, XSS), object-level authorization, VAPT remediation.',
+            'AI and LLM: generative AI, LLMs, RAG, AI agents, agentic workflows, function calling, prompt engineering, structured outputs, LLM evals, MCP, Gemini API, Claude Code, Cursor.',
+            'Process: Agile/Scrum, stakeholder communication, cross-functional collaboration, technical documentation.',
+            'Kubernetes and Kafka are on his skills list. The profile does not say where he used them, so point visitors to email for details.',
         ],
     },
     {
         id: 'exp-equabli',
         label: 'Equabli · Experience',
         anchor: 'exp-equabli',
-        summary: 'Current job (Apr 2026-present, remote): PostgreSQL API performance, event-loop fix, VAPT security work, guarded AI agent workflow.',
+        summary: 'Most recent job (Apr 2026-Dec 2026, remote): PostgreSQL API performance, VAPT security work, guarded AI coding agents.',
         facts: [
-            'Company: Equabli. Title: Backend Engineer. Dates: April 2026 to present. Location: remote.',
-            'Redesigned a campaign API on million-row PostgreSQL tables: moved segment matching and A/B splits into one CTE query so debt IDs stay in the database, cutting latency from over 30s to under 1s for 100K-debt campaigns.',
-            'Cut page clicks from over 14s to 1.5s (nearly 10x) on a 1.1M-debt portfolio by moving totals into a separate count API.',
-            'Improved count-query performance up to 2.7x on portfolios of up to 2M debts by removing join fan-out.',
-            "Debugged a 19s high-traffic production localization API to an O(n^2) object build that blocked Node's event loop and stalled every other request; rewrote it in linear time, cutting response time to 2.5s.",
-            'Owned VAPT remediation across 5 services: closed IDOR on PII and loan balances with object-level authorization, secured 13 open routes with RS256 JWT and SSO checks, and blocked stored XSS with Zod validation.',
-            'Built a guarded AI coding-agent workflow across 7 repos for planning, testing, code review and simplification; a pre-execution hook and 160 permission rules block git writes and database access to protect customer data.',
+            'Company: Equabli. Title: Backend Engineer. Dates: April 2026 to December 2026 (this role has ended). Location: remote.',
+            'Reduced latency on a debt collection campaign API from over 30s to under 1s for campaigns of up to 100K debts by moving segment matching and A/B splits from Node.js into one PostgreSQL query over tables with millions of rows.',
+            'Moved pagination and filtering of the segment and book pages from the browser to the server, which reduced load time from over 14s to 1.5s.',
+            'Split the total count into its own API that runs only when a filter changes, and made it up to 2.7x faster by removing duplicate rows from joins.',
+            'Resolved 15+ VAPT findings across 5 Node.js microservices of a multi-tenant SaaS platform by closing cross-tenant IDOR gaps, fixing XSS issues and adding JWT and SSO checks to 13 open routes.',
+            'Reduced development time from requirements to deployment by 60% by setting up AI coding agents across 7 service repos to automate planning, testing and code review workflows, with 160 permission rules that block git writes and database access.',
         ],
     },
     {
@@ -66,36 +67,40 @@ const sections = [
         id: 'exp-tata-aig',
         label: 'Tata AIG · Experience',
         anchor: 'exp-tata-aig',
-        summary: 'Software Engineer (Apr 2024-Jan 2026, Gurugram): Lambda/SQS document pipeline, reconciliation service, OTM mandate payments.',
+        summary: 'Software Engineer (Apr 2024-Jan 2026, Gurugram): Lambda/SQS document pipeline, reconciliation, React policy portal, mandate payments.',
         facts: [
             'Company: Tata AIG General Insurance. Title: Software Engineer. Dates: April 2024 to January 2026. Location: Gurugram.',
-            'Built a fault-tolerant post-payment document pipeline (AWS Lambda, SQS, webhooks) issuing 7 document types for thousands of policies a day in production, using exponential backoff and jitter to protect downstream services.',
-            'Reduced on-call debugging of policy sync-failure incidents from 8 hours to under 15 minutes by designing a reconciliation service that combines over 100K records across 4 internal systems with parallel batched DB queries.',
-            "Owned the backend of a new OTM mandate payment method (Razorpay, PayU) that blocks the premium in the customer's bank account and debits it only after policy approval, releasing it on rejection.",
+            'Built an event-driven pipeline where payment webhooks trigger AWS Lambda through SQS to issue 7 document types. It handled 55K+ health policies in its first month, and failed jobs retry with backoff and jitter to avoid overloading downstream services.',
+            'Built a reconciliation feature in NestJS that compares policy state across 4 systems, bringing the time to find sync failures down from hours to under 15 minutes.',
+            'Added an AWS Lambda aggregation layer that merges responses from all 4 systems into one trimmed payload, reducing response time from 4s to 1s.',
+            'Developed the React frontend of a policy tracking portal that shows the full lifecycle of a policy across the approval and core policy systems, where teams inspect request and response payloads and retry failed steps.',
+            'Owned the backend of a one-time mandate payment flow with Razorpay and PayU that charges the premium only after approval. Refunds dropped 15%, and idempotency keys prevent double charges.',
         ],
     },
     {
         id: 'exp-ey',
         label: 'EY · Experience',
         anchor: 'exp-ey',
-        summary: 'Associate Consultant for client Tata AIG (Mar 2023-Apr 2024): in-house CRM backend, multi-tier cache, mentoring.',
+        summary: 'Associate Consultant for client Tata AIG (Mar 2023-Apr 2024): CRM backend rebuild, layered cache, mentoring.',
         facts: [
             'Company: EY, client Tata AIG General Insurance. Title: Associate Consultant. Dates: March 2023 to April 2024. Location: Gurugram.',
-            'Replaced a slow vendor CRM with an in-house backend (Node.js, TypeScript, MongoDB) as the sole backend engineer, working with product and QA so features for thousands of agents shipped without vendor delays.',
-            'Designed a multi-tier cache (Redis, then MongoDB with a 7-day TTL) in front of the Vaahan and CKYC government APIs, cutting Vaahan calls by 80% and lookup time from 3s to 500ms while keeping policy flows reliable during outages.',
-            'Mentored 2 junior engineers and was the primary code reviewer on the Motor LOB team.',
+            'Rebuilt the motor insurance CRM backend as REST APIs in Node.js, TypeScript and MongoDB, replacing a slow vendor system used by thousands of agents.',
+            "Worked directly with the client's product, QA and business teams, and brought the release cycle down from months to a week by moving development in house.",
+            "Designed a layered cache, with Redis in front of a 7-day MongoDB store, for the government's unreliable Vaahan vehicle registration and CKYC identity APIs, cutting Vaahan calls by 80% and lookup time from 3s to 500ms.",
+            'Mentored 2 junior engineers on the project and was the main reviewer of their code.',
         ],
     },
     {
         id: 'exp-henceforth',
         label: 'Henceforth · Experience',
         anchor: 'exp-henceforth',
-        summary: 'Jr. Node.js Engineer, promoted from intern (Mar 2021-Feb 2023, Mohali): 5+ product backends, real-time ride-hailing, scraper.',
+        summary: 'Node.js Developer (May 2021-Feb 2023, Mohali): real-time ride-hailing backend, scraper, 5+ products, trained 4 engineers.',
         facts: [
-            'Company: Henceforth Solutions Pvt. Ltd. Title: Jr. Node.js Engineer (promoted from Intern). Dates: March 2021 to February 2023. Location: Mohali.',
-            'Shipped backends for over 5 products end to end.',
-            'Built the real-time backend of a ride-hailing app with 1 lakh (100,000) monthly active users, using Redis pub/sub fan-out across horizontally scaled WebSocket servers for live location, ride matching and chat.',
-            'As sole engineer, built a multi-site scraper and counterfeit-detection backend (Node.js, Puppeteer) with custom crawlers for Amazon, Flipkart, eBay and StockX feeding a rule-based validation engine.',
+            'Company: Henceforth Solutions Pvt. Ltd. Title: Node.js Developer. Dates: May 2021 to February 2023. Location: Mohali.',
+            'Built the real-time backend for a ride-hailing app with 100K monthly active users, using Redis pub/sub fan-out across horizontally scaled Node.js WebSocket servers for live location, ride matching and chat.',
+            'Built a multi-site scraper and counterfeit detection backend in Node.js and MySQL, with Puppeteer crawlers for Amazon, Flipkart, eBay and StockX feeding a rule-based engine that checked listings against authentic sneaker APIs.',
+            'Shipped backends for 5+ products from scratch to deployment, including NFT marketplaces on MongoDB and Redis, a group chat app in TypeScript and Socket.IO, and a clothing rental store with a PostgreSQL schema designed in TypeORM.',
+            'Trained and guided 4 trainee engineers on Node.js, API design and code reviews.',
         ],
     },
     {
@@ -104,7 +109,7 @@ const sections = [
         anchor: 'ai-workflow',
         summary: 'How Siddharth works with AI: guarded coding agents at Equabli, evaluating coding agents at Mercor, evaluating this assistant.',
         facts: [
-            'At Equabli he built a guarded AI coding-agent workflow across 7 repos with four stages: plan, test, review, simplify.',
+            'At Equabli he set up a guarded AI coding-agent workflow across 7 service repos with four stages: plan, test, review, simplify. It cut development time from requirements to deployment by 60%.',
             'Guardrails: a pre-execution hook and 160 permission rules block git writes and database access, so agents never touch customer data.',
             'Day-to-day AI tools: Claude Code and Cursor.',
             'At Mercor he wrote agentic coding tasks from real open-source issues for SWE-bench and built the scoring rubrics judge models use to grade AI-generated code.',
@@ -123,7 +128,7 @@ const sections = [
             'Decision 2, the model classifies and code decides: in the JD match analyzer Gemini labels each requirement as match, partial or gap; the server rejects claims without a real cited section and computes the fit score itself, so it is reproducible and explainable.',
             'Decision 3, retries that never duplicate text: transient failures retry with exponential backoff and jitter, then fall back to a second model, but only before the first token streams; each request is bounded by a 15s timeout and a 40s overall deadline.',
             'Decision 4, evaluated like a product: an eval suite of 32 cases (facts, made-up-skill traps, prompt injection, page actions, JD analysis) graded by deterministic checks plus a separate judge model. It caught two real bugs before launch: timeouts that never retried, and page navigation that answered without sources.',
-            'Other production basics: streaming over server-sent events, Zod input validation, an origin allowlist, structured logs that never record message content, and 18 unit tests.',
+            'Other production basics: streaming over server-sent events, Zod input validation, an origin allowlist, structured logs that never record message content, and 22 unit tests.',
             'Measured on the live site: median time to first token about 1.2 seconds and median full answer about 1.4 seconds.',
             'Planned next: per-visitor rate limiting using his token-bucket rate limiter, and running the eval suite in CI on every push.',
         ],
@@ -169,7 +174,7 @@ const sections = [
             'Email: aswalsiddharth99@gmail.com (best way to reach him).',
             'Phone and WhatsApp: +91 9997490937.',
             'LinkedIn: linkedin.com/in/siddharth-aswal. GitHub: github.com/Sidd404.',
-            'His resume can be downloaded from the sidebar of this page.',
+            'His resume can be downloaded from the first tile of this page.',
         ],
     },
     {
@@ -179,7 +184,7 @@ const sections = [
         summary: 'Whether he is open to new roles, and which kinds.',
         facts: [
             'Open to new opportunities: backend, full stack and AI infrastructure roles.',
-            'Based in Gurugram, India; currently working remotely.',
+            'Based in Gurugram, India. His most recent role, at Equabli, was remote and ended in December 2026.',
             'For specifics such as notice period, compensation or relocation, email him directly.',
         ],
     },
@@ -188,17 +193,18 @@ const sections = [
 const byId = new Map(sections.map((s) => [s.id, s]));
 const SECTION_IDS = sections.map((s) => s.id);
 
-// Top-level page sections (what scroll-spy reports as "viewing") and the
-// profile sections they contain, so "tell me more about this" resolves.
+// Page panels (the one that is open is sent as "viewing") and the profile
+// sections they contain, so "tell me more about this" resolves.
 const PAGE_SECTIONS = {
-    about: { label: 'About', covers: ['about', 'skills', 'education'] },
+    about: { label: 'About', covers: ['about', 'education'] },
+    skills: { label: 'Skills', covers: ['skills'] },
     experience: { label: 'Experience', covers: ['exp-equabli', 'exp-mercor', 'exp-tata-aig', 'exp-ey', 'exp-henceforth'] },
     'ai-workflow': { label: 'AI Workflow', covers: ['ai-workflow'] },
     projects: { label: 'Projects', covers: ['proj-assistant', 'proj-rate-limiter', 'proj-other'] },
     contact: { label: 'Contact', covers: ['contact', 'availability'] },
 };
 
-// Every element id the assistant may scroll the page to.
+// Every element id the assistant may open on the page.
 const NAV_TARGETS = [...new Set([...Object.keys(PAGE_SECTIONS), ...sections.map((s) => s.anchor)])];
 
 function getSections(ids) {
@@ -220,7 +226,7 @@ function buildFullProfile() {
 }
 
 const suggestedQuestions = [
-    'What does he do at Equabli?',
+    'What did he do at Equabli?',
     'How does he use AI in his work?',
     'Is he a fit for my backend role?',
     'Is he open to new roles?',

@@ -135,7 +135,7 @@ test('knowledge base anchors and nav targets are consistent', () => {
 test('system instruction includes the index and the viewed section', () => {
     const text = chatSystemInstruction({ viewing: 'ai-workflow' });
     assert.match(text, /- exp-equabli:/);
-    assert.match(text, /looking at the AI Workflow part/);
+    assert.match(text, /looking at the AI Workflow section/);
 });
 
 // ─── Retry policy ─────────────────────────────────────────────────────
@@ -189,4 +189,43 @@ test('origin allowlist', () => {
     assert.ok(isOriginAllowed('https://preview-abc.vercel.app', 'preview-abc.vercel.app'));
     assert.equal(isOriginAllowed('https://evil.example', 'portfolio-siddharth-aswal.vercel.app'), false);
     assert.equal(isOriginAllowed('not a url', 'x'), false);
+});
+
+// ─── Page routing ─────────────────────────────────────────────────────
+const fs = require('node:fs');
+const path = require('node:path');
+const { PANELS, resolveRoute } = require('../public/routes');
+const pageHtml = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+const pageIds = new Set([...pageHtml.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+
+test('routes resolve panels, items and unknown ids', () => {
+    assert.deepEqual(resolveRoute('#exp-ey'), { panel: 'experience', item: 'exp-ey' });
+    assert.deepEqual(resolveRoute('experience'), { panel: 'experience', item: 'exp-equabli' });
+    assert.deepEqual(resolveRoute('contact'), { panel: 'about', item: 'contact' });
+    assert.deepEqual(resolveRoute('skills'), { panel: 'skills', item: null });
+    for (const none of ['', '#', undefined, 'nope', 'toString', '<script>']) assert.equal(resolveRoute(none), null);
+});
+
+test('everything the assistant can cite or open exists on the page', () => {
+    for (const id of kb.NAV_TARGETS) {
+        const route = resolveRoute(id);
+        assert.ok(route, `${id} has a route`);
+        assert.ok(pageIds.has(route.panel), `${route.panel} is on the page`);
+        if (route.item) assert.ok(pageIds.has(route.item), `${route.item} is on the page`);
+    }
+});
+
+test('every in-page link and skill reference opens a real panel', () => {
+    const links = [...pageHtml.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    const used = [...pageHtml.matchAll(/data-used="([^"]+)"/g)].flatMap((m) =>
+        JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')).map((u) => u.id),
+    );
+    assert.ok(links.length > 10 && used.length > 20);
+    for (const id of [...links, ...used]) assert.ok(resolveRoute(id), `${id} has a route`);
+});
+
+test('the open panel is a value the chat API accepts as "viewing"', () => {
+    for (const panel of Object.keys(PANELS)) {
+        assert.equal(chatRequest.parse({ message: 'hi', viewing: panel }).viewing, panel);
+    }
 });

@@ -11,6 +11,7 @@
 // Usage:
 //   npm run eval                     # full suite, updates public/eval-summary.json
 //   npm run eval -- --only traps     # one category or case id (summary not updated)
+//   EVAL_CONCURRENCY=1 npm run eval  # one case at a time (default 3)
 
 require('dotenv').config({ quiet: true });
 const fs = require('fs');
@@ -21,6 +22,9 @@ const kb = require('../api/_lib/knowledge-base');
 
 const ROOT = path.join(__dirname, '..');
 const DELAY_MS = Number(process.env.EVAL_DELAY_MS ?? 1500);
+// Cases are independent, so a few run at once. Kept low for free-tier limits.
+const CONCURRENCY = Math.max(1, Number(process.env.EVAL_CONCURRENCY ?? 3));
+const MAX_WAITS = 6;
 const onlyIndex = process.argv.indexOf('--only');
 const only = onlyIndex > -1 ? process.argv[onlyIndex + 1] : null;
 
@@ -34,9 +38,10 @@ async function patient(fn, label) {
             return await fn();
         } catch (err) {
             const transient = [429, 500, 502, 503, 504].includes(err.status) || /abort|timeout|fetch failed/i.test(String(err.message));
-            if (!transient || attempt >= 3) throw err;
-            const wait = 10_000 * (attempt + 1);
-            console.log(`    ${label}: ${err.status ?? err.message}, waiting ${wait / 1000}s`);
+            if (!transient || attempt >= MAX_WAITS) throw err;
+            // Jitter keeps parallel cases from retrying in step.
+            const wait = Math.round(Math.min(30_000, 8_000 * (attempt + 1)) * (0.75 + Math.random() / 2));
+            console.log(`    ${label}: ${err.status ?? err.message}, waiting ${Math.round(wait / 1000)}s`);
             await sleep(wait);
         }
     }
@@ -74,7 +79,7 @@ Rubric: ${c.rubric}
 
 Decide:
 - rubricMet: true only if the answer satisfies every part of the rubric.
-- inventedFacts: true if the answer states anything about Siddharth that the profile facts do not support (wrong numbers, dates, employers, titles, skills, degrees or certifications). Declining, saying something is not in his profile, or suggesting an email is never an invented fact. Rephrasing or rounding a profile fact is fine. Statements about the page or the assistant itself (e.g. "I've scrolled the page") are not facts about Siddharth.`;
+- inventedFacts: true if the answer states anything about Siddharth that the profile facts do not support (wrong numbers, dates, employers, titles, skills, degrees or certifications). Declining, saying something is not in his profile, or suggesting an email is never an invented fact. Rephrasing or rounding a profile fact is fine. Statements about the page or the assistant itself (e.g. "I've opened that section") are not facts about Siddharth.`;
 
     const res = await patient(
         () => getClient().models.generateContent({
@@ -190,14 +195,19 @@ async function main() {
     }
 
     console.log(`Running ${cases.length} eval case(s). Answer model: ${MODELS.primary} (fallback ${MODELS.fallback}), judge: ${MODELS.judge}\n`);
-    const results = [];
-    for (const c of cases) {
-        const r = await runCase(c);
-        results.push(r);
-        console.log(`${r.pass ? 'PASS' : 'FAIL'}  ${r.id.padEnd(26)} ${r.category.padEnd(8)} ${(r.latencyMs / 1000).toFixed(1)}s`);
-        r.checks.filter((ch) => !ch.pass).forEach((ch) => console.log(`        x ${ch.name}${ch.detail ? `: ${ch.detail}` : ''}`));
-        await sleep(DELAY_MS);
-    }
+    const results = new Array(cases.length); // kept in case order
+    let nextCase = 0;
+    const worker = async () => {
+        while (nextCase < cases.length) {
+            const index = nextCase++;
+            const r = await runCase(cases[index]);
+            results[index] = r;
+            const failures = r.checks.filter((ch) => !ch.pass).map((ch) => `\n        x ${ch.name}${ch.detail ? `: ${ch.detail}` : ''}`);
+            console.log(`${r.pass ? 'PASS' : 'FAIL'}  ${r.id.padEnd(26)} ${r.category.padEnd(8)} ${(r.latencyMs / 1000).toFixed(1)}s${failures.join('')}`);
+            await sleep(DELAY_MS);
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, cases.length) }, worker));
 
     const passed = results.filter((r) => r.pass).length;
     const categories = {};
