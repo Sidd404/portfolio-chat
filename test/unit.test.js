@@ -276,3 +276,76 @@ test('looked-up facts are given to the model, unknown ids are ignored', () => {
     assert.match(text, /Graphic Era Hill University/);
     assert.doesNotMatch(chatSystemInstruction({}), /Facts already looked up/);
 });
+
+// ─── Hanging model ────────────────────────────────────────────────────
+const { openStream, MODELS } = require('../api/_lib/gemini');
+const { answerQuestion } = require('../api/_lib/assistant');
+
+const never = () => new Promise(() => {});
+const textChunk = (text) => ({ candidates: [{ content: { parts: [{ text }] } }] });
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** A fake Gemini client; behaviour[model] is an async generator function. */
+function fakeClient(behaviour) {
+    const calls = [];
+    const generateContentStream = async ({ model, config }) => {
+        calls.push(model);
+        return behaviour[model](config);
+    };
+    return { calls, models: { generateContentStream } };
+}
+
+test('a stream that never starts is cancelled at the deadline', async () => {
+    let seen;
+    const started = Date.now();
+    await assert.rejects(
+        openStream((signal) => { seen = signal; return never(); }, { ms: 30 }),
+        (err) => err.switchModel === true && isRetryable(err),
+    );
+    assert.ok(Date.now() - started < 500);
+    assert.equal(seen.aborted, true);
+});
+
+test('the deadline covers only the first chunk, not a long answer', async () => {
+    const stream = await openStream(async () => (async function* () { yield 'a'; await pause(80); yield 'b'; })(), { ms: 30 });
+    const got = [];
+    for await (const chunk of stream) got.push(chunk);
+    assert.deepEqual(got, ['a', 'b']);
+});
+
+test('when the main model hangs, the backup answers once and quickly', async () => {
+    const client = fakeClient({
+        [MODELS.primary]: () => (async function* () { await never(); yield textChunk('late'); })(),
+        [MODELS.fallback]: () => (async function* () { yield textChunk('He studied at '); yield textChunk('Graphic Era Hill University.'); })(),
+    });
+    const tokens = [];
+    const started = Date.now();
+    const result = await answerQuestion({ message: 'Where did he study?' }, { client, firstChunkMs: 40, onToken: (t) => tokens.push(t) });
+    assert.ok(Date.now() - started < 1000);
+    assert.deepEqual(client.calls, [MODELS.primary, MODELS.fallback]);
+    assert.equal(result.model, MODELS.fallback);
+    assert.equal(tokens.join(''), 'He studied at Graphic Era Hill University.');
+    assert.deepEqual(result.sources.map((s) => s.id), ['education']);
+});
+
+test('the backup is not cut off: there is nothing left to switch to', async () => {
+    const client = fakeClient({
+        [MODELS.primary]: () => (async function* () { await never(); })(),
+        [MODELS.fallback]: () => (async function* () { await pause(120); yield textChunk('Slow but fine at Graphic Era.'); })(),
+    });
+    const result = await answerQuestion({ message: 'Where did he study?' }, { client, firstChunkMs: 30 });
+    assert.equal(result.text, 'Slow but fine at Graphic Era.');
+});
+
+test('a visitor who leaves does not trigger the backup', async () => {
+    const visitor = new AbortController();
+    const client = fakeClient({
+        [MODELS.primary]: (config) => (async function* () {
+            await new Promise((_, reject) => config.abortSignal.addEventListener('abort', () => reject(new Error('aborted'))));
+        })(),
+        [MODELS.fallback]: () => (async function* () { yield textChunk('nobody is listening'); })(),
+    });
+    setTimeout(() => visitor.abort(), 20);
+    await assert.rejects(answerQuestion({ message: 'Where did he study?' }, { client, signal: visitor.signal, firstChunkMs: 5000 }));
+    assert.deepEqual(client.calls, [MODELS.primary]);
+});

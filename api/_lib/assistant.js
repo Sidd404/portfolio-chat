@@ -9,7 +9,7 @@
 //   cited section and computes the fit score itself.
 
 const kb = require('./knowledge-base');
-const { getClient, withRetry, thinkingConfigFor } = require('./gemini');
+const { getClient, withRetry, openStream, FIRST_CHUNK_MS, thinkingConfigFor } = require('./gemini');
 const { retrieve, sectionsUsed } = require('./retrieve');
 const { jdReportJsonSchema, rawJdReport, LIMITS } = require('./schemas');
 
@@ -151,8 +151,8 @@ ${kb.buildFullProfile()}`;
  * Streams an answer. Calls onToken(text) per text chunk and onAction(action)
  * for page actions. Resolves with { text, sources, actions, toolCalls, model, retries }.
  */
-async function answerQuestion({ message, history = [], viewing }, { onToken = () => {}, onAction = () => {}, onRetry, signal } = {}) {
-    const ai = getClient();
+async function answerQuestion({ message, history = [], viewing }, { onToken = () => {}, onAction = () => {}, onRetry, signal, client, firstChunkMs = FIRST_CHUNK_MS } = {}) {
+    const ai = client ?? getClient();
     const lookedUp = retrieve({ message, viewing, history });
     const systemInstruction = chatSystemInstruction({ viewing, lookedUp });
     const baseContents = [
@@ -161,7 +161,7 @@ async function answerQuestion({ message, history = [], viewing }, { onToken = ()
     ];
     let emitted = false;
 
-    const run = async (model) => {
+    const run = async (model, { hasNext }) => {
         const contents = [...baseContents];
         const fetched = new Set();
         const actions = [];
@@ -170,7 +170,7 @@ async function answerQuestion({ message, history = [], viewing }, { onToken = ()
 
         for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
             const lastRound = round === MAX_TOOL_ROUNDS;
-            const stream = await ai.models.generateContentStream({
+            const stream = await openStream((abortSignal) => ai.models.generateContentStream({
                 model,
                 contents,
                 config: {
@@ -181,9 +181,9 @@ async function answerQuestion({ message, history = [], viewing }, { onToken = ()
                     toolConfig: { functionCallingConfig: { mode: round === 0 && !lookedUp.length ? 'ANY' : lastRound ? 'NONE' : 'AUTO' } },
                     temperature: 0.3,
                     thinkingConfig: thinkingConfigFor(model),
-                    abortSignal: signal,
+                    abortSignal,
                 },
-            });
+            }), { signal, ms: hasNext ? firstChunkMs : undefined });
 
             const parts = [];
             const calls = [];
@@ -234,9 +234,9 @@ async function answerQuestion({ message, history = [], viewing }, { onToken = ()
     };
 
     const { value, model, retries } = await withRetry(
-        async (m) => {
+        async (m, context) => {
             try {
-                return await run(m);
+                return await run(m, context);
             } catch (err) {
                 // Once text has reached the visitor, a retry would duplicate it;
                 // if the visitor left, there is no one to retry for.
